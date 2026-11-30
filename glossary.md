@@ -1004,3 +1004,33 @@ Short definitions and lists to memorise, grouped by section.
 ### 7.AI
 
 - **AI in operations** (EU AI Act: banned, strictly controlled, transparent, free): AIOps with human oversight; data vs concept drift; sandboxed model staging; AI code copyright + license contamination.
+
+## Secure Software Supply Chain (Domain 8)
+
+### 8.1
+
+- **Components** (Your friend brought ten strangers): Selection (maintenance, OpenSSF Scorecard), risk assessment, transitive dependencies, lockfiles, continuous monitoring after release.
+- **SBOM + VEX** (Ingredient list + allergy note): SPDX, CycloneDX; NTIA minimum elements; VEX statuses: not affected, affected, fixed, under investigation.
+- **Standards** (27036 = ISO supplier rulebook; 800-161 = NIST supply chain manual): 27036 parts: overview, requirements, ICT supply chain, cloud; 800-161 C-SCRM three levels, SR controls.
+
+### 8.2
+
+- **Third-party assurance** (SOC 1 books, SOC 2 security (NDA), SOC 3 brochure; Type I photo, Type II video): Certifications (check scope); CCM checklist + CAIQ questions; CUECs, bridge letter, carve-out; origin + end-of-support.
+
+### 8.3
+
+- **Pedigree + provenance** (Family tree vs travel log with stamps; SLSA 1 receipt, 2 signed, 3 unforgeable): Secure transfer, ISA (technical) vs MOU (business), repo + build security, hashes + signatures (Sigstore), right to audit, EAR vs ITAR, termination access.
+- **Supply chain threats** (SolarWinds, NotPetya, xz Utils, Kaseya, Log4j): Goals: integrity, authenticity, availability, confidentiality, traceability, resilience.
+
+### 8.4
+
+- **Acquisition** (Plan → sign → check → keep; CAPEX car, OPEX taxi; COTS/GOTS/MOTS): Make/buy/outsource, pre-qualification, verify claims, notification + SIEM log clauses, fourth parties, ROSI = (risk reduction − cost)/cost, TCO.
+
+### 8.5
+
+- **Contracts** (Code escrow = spare key with a neighbor; liability pays, indemnification protects): Work for hire / IP assignment, warranty vs as-is, EULA restrictions, NDA, licensing models, patent/copyright/trademark/trade secret.
+- **Open source licenses** (Permissive = keep my name; GPL = share alike; AGPL = even on the web): MIT/BSD/Apache 2.0 (patent grant) vs GPL/LGPL/AGPL/MPL; no license = all rights reserved.
+
+### 8.AI
+
+- **AI supply chain** (AI-BOM = ingredients + model + data; backdoored model = sleeper agent): Pickle runs code → safetensors; verify, scan, sandbox; model cards, license limits, pin version + hash.
