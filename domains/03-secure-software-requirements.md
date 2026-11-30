@@ -978,57 +978,7 @@ Implements and maintains the controls day to day (e.g., IT, DBA).
 Scenario cue: 'who performs the backups and implements access controls?' → custodian. 'Who decides who gets access?' → owner.
 Trap: the custodian is responsible for doing; the owner remains accountable.
 
-<details><summary>Lesson (17 Oct 2026)</summary>
-
-**Data owner, custodian and steward (taught together)**
-
-Two you met in 2.2 (**owner decides, custodian does**); here's the full trio.
-
-**1. Data owner: DECIDES**
-
-- A **senior business person** (department head/business manager), **not IT**, **accountable** for a set of data. *Head of HR owns employee data.*
-- **Decides:** **classification**, **who gets access**, retention, which risks are accepted.
-- **Accountable** if something goes wrong, even if others did the daily work.
-
-**2. Data custodian: DOES the technical protection**
-
-- Usually **IT**: DBAs, sysadmins, cloud ops.
-- **Implements and maintains** the owner's decisions day to day: **backups**, **access permissions**, **patching**, **encryption**, logs.
-- Doesn't decide who gets access; **carries out** the decision.
-
-**3. Data steward: keeps it RIGHT (quality, proper use)**
-
-- Usually a **business-side expert** (sometimes a data governance team).
-- Ensures data is **accurate, consistent, complete** and used for its **proper business purpose**; defines field meanings, fixes errors/duplicates, enforces data standards.
-- *HR steward makes job titles consistent, birth dates valid.*
-
-**Clean split**
-
-- **Owner** = accountable; decides classification + access
-- **Custodian** = technical; protects (backups, permissions, encryption)
-- **Steward** = quality; accurate + properly used
-
-**Library analogy**
-
-Owner = director (which books restricted, who borrows) · Custodian = maintenance/security (locks, alarms, repairs) · Steward = cataloguer (labeled, shelved, listed right)
-
-**On the exam**
-
-- Who decides classification → **owner**
-- Who runs backups / applies permissions → **custodian**
-- Who ensures records are accurate/consistent → **steward**
-- **Trap:** **IT doesn't own data**; it's the custodian. Ownership is the **business**.
-- **Trap:** custodian **implements** access; owner **approves** it.
-
-**Hook**
-
-**Owner decides. Custodian protects. Steward perfects.**
-
-**Quick check:** Label: (1) Head of Sales decides contact lists are Confidential, sales-only (2) DBA sets permissions + nightly encrypted backups (3) analyst merges 3,000 duplicates + standardizes country names.
-
-**Answer:** Owner, custodian, steward. All correct.
-
-</details>
+Covered in the section lesson under [Data owner](#t-3-3-1).
 
 <a name="t-3-3-3"></a>
 **Data steward**
@@ -1038,57 +988,7 @@ Ensures data quality and proper business use.
 > On the exam: What it does: manages data quality, definitions and correct business use; maintains metadata and the data dictionary.
 Scenario cue: 'reports disagree because fields are defined differently' → data steward issue.
 
-<details><summary>Lesson (17 Oct 2026)</summary>
-
-**Data owner, custodian and steward (taught together)**
-
-Two you met in 2.2 (**owner decides, custodian does**); here's the full trio.
-
-**1. Data owner: DECIDES**
-
-- A **senior business person** (department head/business manager), **not IT**, **accountable** for a set of data. *Head of HR owns employee data.*
-- **Decides:** **classification**, **who gets access**, retention, which risks are accepted.
-- **Accountable** if something goes wrong, even if others did the daily work.
-
-**2. Data custodian: DOES the technical protection**
-
-- Usually **IT**: DBAs, sysadmins, cloud ops.
-- **Implements and maintains** the owner's decisions day to day: **backups**, **access permissions**, **patching**, **encryption**, logs.
-- Doesn't decide who gets access; **carries out** the decision.
-
-**3. Data steward: keeps it RIGHT (quality, proper use)**
-
-- Usually a **business-side expert** (sometimes a data governance team).
-- Ensures data is **accurate, consistent, complete** and used for its **proper business purpose**; defines field meanings, fixes errors/duplicates, enforces data standards.
-- *HR steward makes job titles consistent, birth dates valid.*
-
-**Clean split**
-
-- **Owner** = accountable; decides classification + access
-- **Custodian** = technical; protects (backups, permissions, encryption)
-- **Steward** = quality; accurate + properly used
-
-**Library analogy**
-
-Owner = director (which books restricted, who borrows) · Custodian = maintenance/security (locks, alarms, repairs) · Steward = cataloguer (labeled, shelved, listed right)
-
-**On the exam**
-
-- Who decides classification → **owner**
-- Who runs backups / applies permissions → **custodian**
-- Who ensures records are accurate/consistent → **steward**
-- **Trap:** **IT doesn't own data**; it's the custodian. Ownership is the **business**.
-- **Trap:** custodian **implements** access; owner **approves** it.
-
-**Hook**
-
-**Owner decides. Custodian protects. Steward perfects.**
-
-**Quick check:** Label: (1) Head of Sales decides contact lists are Confidential, sales-only (2) DBA sets permissions + nightly encrypted backups (3) analyst merges 3,000 duplicates + standardizes country names.
-
-**Answer:** Owner, custodian, steward. All correct.
-
-</details>
+Covered in the section lesson under [Data owner](#t-3-3-1).
 
 <a name="t-3-3-4"></a>
 **Data dictionary**
@@ -1224,70 +1124,7 @@ Top secret/secret/confidential/unclassified vs confidential/private/sensitive/pu
 Commercial (highest first): Confidential/Proprietary, Private, Sensitive, Public.
 Why it matters: classification decides the controls: who can access, encryption, labeling, retention, destruction.
 
-<details><summary>Lesson (17 Oct 2026)</summary>
-
-**Labeling by sensitivity and impact + Government vs commercial labels (taught together)**
-
-Two sides of one idea: **how you label data so everyone knows how carefully to handle it.**
-
-**Part 1: Labeling by impact (FIPS 199)**
-
-Rates data/systems by **harm** from a loss, separately for **C, I and A**:
-
-- **Low:** limited adverse effect · **Moderate:** serious adverse effect · **High:** severe or catastrophic
-- *Public website:* C = Low, I = Moderate, A = Moderate.
-- **High-water mark:** overall rating = the **highest** of the three (Low, Low, High → **High**). Picks the **800-53B baseline** (FIPS 199 → baseline → tailor).
-
-**Part 2: Government (US military) labels, highest → lowest, by damage to national security**
-
-1. **Top Secret:** **exceptionally grave** damage
-
-2. **Secret:** **serious** damage
-
-3. **Confidential:** **damage**
-
-4. **Unclassified:** no damage to national security (may still be restricted, e.g. **CUI**)
-
-**Damage ladder:** "damage" → Confidential · "*serious* damage" → Secret · "*exceptionally grave* damage" → Top Secret
-
-**Commercial labels, highest → lowest (names vary by company)**
-
-1. **Confidential** (or Proprietary): **company secrets**: trade secrets, source code, merger plans, unreleased designs
-
-2. **Private:** **personal** info about employees/customers: HR records, medical, salaries, home addresses
-
-3. **Sensitive** (or Internal): not public, lower harm: internal plans, org charts
-
-4. **Public:** marketing, press releases
-
-**Test:** about a **person** → Private. **Company secret** → Confidential.
-
-**⚠️ Big trap**
-
-"Confidential" = **lowest** classified level in government, **highest** in commercial. Check which scheme.
-
-**Why labels matter for software**
-
-- Label **drives controls**: encryption, access, logging, retention, destruction (clear/purge/destroy).
-- Labels **visible + machine-readable** (file tags, data dictionary) so systems enforce automatically (DLP blocks emailing "Confidential").
-- **Data owner** decides the label.
-
-**On the exam**
-
-- Exceptionally grave → **Top Secret** · Serious → **Secret** · Damage → **Confidential**
-- Highest commercial (trade secrets) → **Confidential**
-- Employee medical/salary records → **Private**
-- C/I/A = Low/Moderate/High overall → **High**
-
-**Hooks**
-
-Government: **"Top Secret Spies Carry Umbrellas"** (TS, S, C, U). Commercial: **"Can People See Public?"** (Confidential, Private, Sensitive, Public).
-
-**Quick check:** (1) C=Moderate, I=Low, A=High overall? (2) unreleased product designs commercial label? (3) serious damage to national security?
-
-**Answer:** My answer: unreleased designs = Private (wrong: Confidential, company secret); serious damage = Top Secret (wrong: Secret). Re-check: exceptionally grave = Top Secret, employee addresses + salaries = Private, both correct. Marked shaky.
-
-</details>
+Covered in the section lesson under [Labeling by sensitivity and impact](#t-3-3-5).
 
 <a name="t-3-3-7"></a>
 **Structured vs unstructured data**
@@ -1485,56 +1322,7 @@ At rest (stored), in transit (moving over networks), in use (being processed in 
 > On the exam: Controls: at rest → storage/database encryption; in transit → TLS; in use → access control, memory protection, enclaves.
 Scenario cue: 'data must be protected while it's being processed' → data in use; hardest state to protect.
 
-<details><summary>Lesson (17 Oct 2026)</summary>
-
-**Data lifecycle + Data states (taught together)**
-
-The **lifecycle** = **stages** data passes through; the **states** = **where it physically is** at any moment.
-
-**Part 1: The data lifecycle (6 stages)**
-
-1. **Create:** generated/collected (sign-up form, sensor, upload). **Classify HERE** (owner's job).
-
-2. **Store:** saved to DB, file share, bucket. Encrypt at rest, access controls.
-
-3. **Use:** viewed/processed/changed. Access control, least privilege, logging.
-
-4. **Share:** sent to people/systems/third parties. Encrypt in transit, contracts, DLP.
-
-5. **Archive:** long-term storage (2.6). Encrypted, restricted, readable.
-
-6. **Destroy:** securely removed (clear/purge/destroy, crypto-shredding). Cover **every** copy.
-
-**Mnemonic:** "Can Someone Use Shared Archived Data?"
-
-**Key ideas:** classification at Create follows the data; each stage needs its own controls; destroy is planned from the start (retention, 3.4).
-
-**Part 2: The three data states**
-
-- **At rest:** stored, not moving (disk, DB, backup, USB). Protect: **encryption at rest** (AES-256, full-disk), access control, secure key storage.
-- **In transit (in motion):** moving across a network (browser↔server, service↔service, to backup site). Protect: **TLS 1.2+**, VPN, SSH; never plain HTTP/FTP.
-- **In use:** being processed **in memory** (RAM/CPU); apps usually **decrypt** to work, so it's exposed. Protect: limit what's loaded, **clear sensitive data from memory** after use, process access control, **confidential computing** (secure enclaves/TEEs). **Hardest state to protect**; targeted by memory scraping (POS malware).
-
-**How they connect**
-
-Stage = what's happening; state = where it is. Share → in transit. Store/Archive → at rest. Use → in use.
-
-**On the exam**
-
-- Laptop hard drive → **at rest** · browser to API → **in transit** · card number in RAM → **in use**
-- Hardest state → **in use** · TLS → **in transit** · full-disk encryption → **at rest**
-- Classify when? → **creation** · last stage → **destroy**
-- **Trap:** encryption at rest doesn't protect **in use** or **in transit**.
-
-**Hook**
-
-**Rest = parked. Transit = driving. Use = being worked on in the garage, hood open.**
-
-**Quick check:** (1) POS malware reads card numbers from memory during processing: which state? (2) which stage to first classify? (3) AES-256 on all databases: protects data between web servers and DB?
-
-**Answer:** In use; create; no (at rest only, in transit needs TLS). All correct.
-
-</details>
+Covered in the section lesson under [Data lifecycle](#t-3-3-8).
 
 <a name="t-3-3-11"></a>
 **Data remanence**
@@ -1544,68 +1332,7 @@ Data left behind after deletion (deleted files, freed memory, old disks, cloud v
 > On the exam: Defenses: secure wiping, crypto-shredding, physical destruction, clearing memory after use.
 Scenario cue: 'a resold hard drive contained customer files' → data remanence.
 
-<details><summary>Lesson (17 Oct 2026)</summary>
-
-**PII, PHI, publicly available information + Data remanence (taught together)**
-
-Both are about data that is **more sensitive or more persistent than people assume**.
-
-**Part 1: PII, PHI, publicly available information**
-
-**PII (Personally Identifiable Information):** anything that can **identify a specific person**, alone or combined.
-
-- **Direct identifiers:** full name + address, **SSN**, passport, email, phone, biometrics.
-- **Indirect (quasi-) identifiers:** DOB, ZIP, gender, job title. **ZIP + DOB + gender** uniquely identifies most people in the US.
-- **Sensitive PII:** SSN, financial accounts, health, biometrics, religion, sexual orientation (GDPR "special categories" need extra protection).
-
-**PHI (Protected Health Information):** **health info linked to a person**, held by a provider, insurer or **business associate** (HIPAA/HITECH).
-
-- Diagnoses, prescriptions, test results, medical record numbers, appointment dates **when tied to an identifiable person**.
-- **Test:** health data **+** identifier = PHI. Anonymous statistics aren't PHI.
-
-**Publicly available information:** legally accessible to anyone (public posts, directories, government records, news).
-
-- **Trap: public ≠ no rules.** Under **GDPR**, public personal data is **still protected** (scraping profiles for marketing needs a lawful basis).
-- **Aggregation risk:** harmless public facts combined reveal sensitive things (doxxing, targeted phishing).
-
-**Requirements:** PII → privacy laws (GDPR, CCPA, breach notification); PHI → HIPAA safeguards; public → lighter, but still minimization + aggregation checks.
-
-**Part 2: Data remanence**
-
-**Data left behind** after supposed deletion (2.6: formatting removes pointers). Where it hides:
-
-- **Deleted files:** contents stay until overwritten.
-- **Freed memory (RAM):** passwords/card numbers stay until overwritten; memory dumps and **crash reports** expose them.
-- **Swap/page and hibernation files:** in-use secrets end up at rest.
-- **Temp files, caches, debug logs.**
-- **Old disks/SSDs:** wear leveling leaves hidden copies.
-- **Cloud:** deleted volumes, snapshots, backups, replicas; freed disks reassigned to another tenant if not wiped.
-
-**Software requirements to prevent it:**
-
-- **Clear/overwrite sensitive data in memory** right after use; secure memory APIs; avoid immutable strings for secrets.
-- **No secrets in logs, temp files or crash dumps** (mask/exclude).
-- **Encrypt at rest**; **crypto-shredding** in the cloud.
-- **Sanitize media** per **NIST 800-88**; delete **every copy**.
-
-**On the exam**
-
-- Name + SSN → **PII (direct, sensitive)** · ZIP + DOB + gender → **indirect identifiers = PII together**
-- Diagnosis linked to name at a clinic → **PHI**
-- Scraped public profiles → **still personal data**
-- Password readable in memory dump after logout → **remanence (memory)**
-- Deleted cloud volume recovered by another tenant → **remanence**
-- **Traps:** deleting a file doesn't remove contents; public data isn't free of privacy rules.
-
-**Hooks**
-
-**PII = who you are. PHI = health + who you are. Public ≠ permission.** **Remanence = data's ghost.**
-
-**Quick check:** (1) Dataset with no names but ZIP + full DOB + gender: non-personal? (2) Crash dump after logout contains plain-text password: name + one requirement.
-
-**Answer:** Not safe, combined = PII; data remanence, overwrite/clear memory after use (also keep secrets out of crash dumps/logs). Both correct.
-
-</details>
+Covered in the section lesson under [PII, PHI, publicly available information](#t-3-3-9).
 
 ## 3.4 Privacy requirements
 
@@ -1688,67 +1415,7 @@ Use data only for what users agreed to.
 > On the exam: What it is: data collected for one purpose can't be reused for an unrelated purpose without a legal basis or new consent. Consent must be informed, specific and freely given, and can be withdrawn.
 Scenario cue: 'support ticket data is used to train a marketing model' → purpose limitation issue.
 
-<details><summary>Lesson (17 Oct 2026)</summary>
-
-**Data minimization + Purpose limitation and consent (taught together)**
-
-The two most basic privacy questions: **what** data do you collect, and **why**?
-
-**Part 1: Data minimization (collection scope)**
-
-Collect **only the personal data you actually need** for a **specific, stated purpose**.
-
-- **Fewer fields:** age range (18+) instead of DOB; ZIP instead of full address.
-- **Less precision:** city instead of GPS; year of birth instead of full date.
-- **Less time:** keep only as long as needed (retention, 3.4.7).
-
-**Why for security:** data you don't collect **can't be breached**; smaller breach impact, compliance scope (like tokenization for PCI), cost.
-
-**In requirements:** every field has a **documented reason**. Test: *remove this field: does the feature break?* If not, don't collect it.
-
-**Part 2: Purpose limitation and consent**
-
-**Purpose limitation:** data collected for **one stated purpose** must **not** be reused for a **different, unrelated purpose** without a new legal basis (usually **new consent**). *Emails for order confirmations → used for marketing = violation.*
-
-**Valid consent (GDPR):**
-
-- **Freely given** (no "agree to marketing or no app")
-- **Specific** (per purpose, no blanket "I agree to everything")
-- **Informed** (clear language)
-- **Unambiguous, clear action** (**active opt-in**; no pre-ticked boxes)
-- **Withdrawable** (as easy to withdraw as to give)
-
-**Six GDPR legal bases:** consent, contract, legal obligation, vital interests, public task, legitimate interests. Shipping to an address = **contract** (no consent needed). Consent matters most for **optional** uses like marketing.
-
-**In requirements:** **consent records** (who, what, when, which terms version); **separate checkbox per purpose**; easy **withdraw**; **tag data with its purpose** so systems block reuse.
-
-**Principle vs process (pre-test mix-up)**
-
-- **Minimization / purpose limitation = principles** (the rules).
-- **PIA/DPIA = process** that **checks** a project follows them (3.4.10).
-- Collecting an unneeded SSN → principle broken = **minimization**; a PIA should have **caught** it.
-
-**On the exam**
-
-- Collects more than needed → **minimization**
-- Reused for a new purpose without consent → **purpose limitation**
-- Pre-ticked consent box → **invalid consent** (needs active opt-in)
-- Which field to remove? → the one **not needed** for the stated purpose
-- **Trap:** PIA is a **process**, not a principle.
-
-**Worked example (quick check)**
-
-Delivery app collects GPS **only during delivery**; marketing wants stored location history for ads → violates **purpose limitation**; needs **new specific opt-in consent**; **minimization** says don't store the history at all (delete after delivery).
-
-**Hook**
-
-**Minimization = what you take (only what you need). Purpose limitation = what you do with it (only what you said).** *"Take only what you need, use it only as promised."*
-
-**Quick check:** Delivery app collects GPS only during delivery; marketing wants stored location history for ads. (1) principle violated (2) needed first (3) what minimization says about storing history.
-
-**Answer:** Purpose limitation (after first saying minimization); new specific consent; do not store the history at all. Correct. Pre-test: Q1 said PIA (process) instead of minimization (principle); Q2 purpose limitation correct.
-
-</details>
+Covered in the section lesson under [Data collection scope / minimization](#t-3-4-1).
 
 <a name="t-3-4-3"></a>
 **Anonymization vs pseudonymization**
@@ -1828,67 +1495,7 @@ Masking, generalization, k-anonymity, differential privacy.
 
 > On the exam: k-anonymity: each record matches at least k-1 others. Differential privacy adds statistical noise to results.
 
-<details><summary>Lesson (17 Oct 2026)</summary>
-
-**Anonymization vs pseudonymization + De-identification techniques (taught together)**
-
-Topic 3 = the **goal** (how identifiable data still is); topic 4 = the **toolbox**.
-
-**Part 1: Anonymization vs pseudonymization**
-
-**Anonymization:** changed so the person **can never be re-identified**, by anyone, by any reasonable means. **Irreversible.**
-
-- GDPR: truly anonymized data is **no longer personal data** → GDPR **doesn't apply**.
-- **Hard:** ZIP + DOB + gender re-identify "nameless" data. **Removing names ≠ anonymization.**
-
-**Pseudonymization:** identifiers **replaced with a substitute** (code/token/pseudonym); link back kept **separately** under strict control. **Reversible** with the key.
-
-- *Patient names → `P-48213`, mapping table locked away.*
-- GDPR: **still personal data** → GDPR **still applies**; recognized as a good **security measure**.
-- **Tokenization** (PCI, 2.8) is a form of pseudonymization.
-
-**Test:** can anyone, with any key or reasonable effort, link it back? **Yes** → pseudonymized (still personal). **Never** → anonymized (not personal).
-
-**Part 2: The toolbox**
-
-1. **Masking:** hides part of a visible value (`**** **** **** 4821`). **Static** = permanently changed copy (test/dev). **Dynamic** = hidden on the fly by viewer role (support sees `****4821`, finance sees full). Best for screens, test/dev, logs.
-
-2. **Generalization:** less precise (age 34 → 30–39; ZIP 94107 → 941**; date → year).
-
-3. **Suppression:** remove a value or whole record (drop SSN column; drop the only 95-year-old in a small town).
-
-4. **k-anonymity:** every person indistinguishable from **at least k−1 others** on quasi-identifiers (k = 5: each ZIP area + age range + gender combo matches ≥5 people); achieved via generalization + suppression. **Weakness:** if all in a group share the same sensitive value, it leaks (l-diversity fixes).
-
-5. **Differential privacy:** **calculated random noise** added to **query results/statistics** so output barely changes whether or not one person is included. **Mathematical guarantee**; used by Apple, Google, US Census. Trade-off: more noise = more privacy, less accuracy.
-
-**Clue words**
-
-- "shows only last 4 digits" → **masking**
-- "age ranges instead of exact age" → **generalization**
-- "removed the record entirely" → **suppression**
-- "each record matches at least k others" → **k-anonymity**
-- "random noise added to statistics" → **differential privacy**
-- "replaced with a code, key kept separately" → **pseudonymization / tokenization**
-
-**On the exam**
-
-- Re-identifiable with separately held key → **pseudonymization**; GDPR **still applies**
-- Can't be re-identified by any means → **anonymization**; GDPR **no longer applies**
-- Testers need realistic data without real cards → **static masking** (or tokenized test data)
-- Mathematical guarantee no individual detectable → **differential privacy**
-- **Traps:** removing names ≠ anonymization; pseudonymized data is still personal data.
-
-**Hooks**
-
-**Pseudonym = a nickname** (someone still knows who you are). **Anonymous = no name at all, ever.**
-
-Toolbox: **Mask it, blur it, drop it, blend it, fuzz it** → masking, generalization, suppression, k-anonymity, differential privacy.
-
-**Quick check:** (1) Customer IDs replaced with random tokens, map kept in separate vault: GDPR still applies? (2) last 4 digits of phone / age 40-49 instead of 43 / noise added to stats.
-
-**Answer:** GDPR still applies (pseudonymization, reversible) after first saying no; masking, generalization, differential privacy. All correct. Pre-test: Q3 pseudonymization correct; Q4 said masking for noise (should be differential privacy).
-
-</details>
+Covered in the section lesson under [Anonymization vs pseudonymization](#t-3-4-3).
 
 <a name="t-3-4-5"></a>
 **User rights**
@@ -2082,68 +1689,7 @@ Data residency (where stored), sovereignty (whose laws apply), transfer mechanis
 
 > On the exam: May require storing data in-country or using approved transfer mechanisms such as standard contractual clauses.
 
-<details><summary>Lesson (17 Oct 2026)</summary>
-
-**Data retention + Cross-border requirements (taught together)**
-
-Retention = **how long** data lives; cross-border = **where** it lives and **whose laws** follow it.
-
-**Part 1: Data retention**
-
-**Both directions:**
-
-- **Minimum:** keep some records **at least** a set time (tax/financial 7 years, HIPAA documentation 6 years). Deleting too early breaks the law.
-- **Maximum:** privacy laws require deleting personal data **once no longer needed**. Keeping too long breaks the law (**storage limitation**).
-- **Retention schedule** (2.6) sets both per data type: what, where, how long, what happens at the end.
-
-**Requirements:**
-
-- **Automatic deletion** (scheduled purge job).
-- **Cover every copy:** backups, logs, warehouses, exports, unstructured files. Backups: delete from them or let them **expire** on a short rotation.
-- **Legal hold overrides deletion.**
-- **Record the deletion** as evidence.
-
-**Part 2: Cross-border requirements**
-
-- **Data residency:** **where** data is **physically stored** (often a business choice: Frankfurt region).
-- **Data sovereignty:** **whose laws apply**. Usually the storage country, but it can **follow the company that controls it**: the **US CLOUD Act** can reach data held by **US-owned** providers **even when stored abroad**.
-- **Data localization:** a **legal requirement** that data **must stay inside** a country.
-
-**Transfer mechanisms (EU personal data abroad):**
-
-- **Adequacy decision:** EU rules a country adequate (UK, Japan, Canada commercial) → free flow.
-- **Standard Contractual Clauses (SCCs):** EU-approved contract terms; most common.
-- **Binding Corporate Rules (BCRs):** approved internal rules **within one multinational group**.
-- **EU–US Data Privacy Framework (2023):** self-certifying US companies; replaced **Privacy Shield**, struck down in **2020 (Schrems II)**.
-- SCCs often need a **transfer impact assessment** (do destination laws, e.g. surveillance, undermine protection?).
-
-**Requirements:** choose **cloud regions** deliberately; make sure **backups, replicas, logs, support access** don't quietly cross borders; **map data flows**; put mechanisms in place **before** sending.
-
-**On the exam**
-
-- Delete when no longer needed → **storage limitation/retention** · keep 7 years → **minimum retention**
-- Where physically stored → **residency** · whose laws govern → **sovereignty** · must stay in-country → **localization**
-- EU data to non-adequate country → **SCCs** (BCRs within a group)
-- Struck down Privacy Shield → **Schrems II (2020)** → **Data Privacy Framework (2023)**
-- **Trap:** EU region ≠ only EU law (sovereignty can follow the company: CLOUD Act).
-
-**Worked examples (quick check)**
-
-1. Policy says delete 2 years after closure; purge only cleans main DB, backups kept forever → backups must be purged/expire; otherwise the promise is false (storage limitation).
-
-2. German company, US-owned cloud, Frankfurt data center → **sovereignty**: US law (CLOUD Act) may reach it because the provider is US-owned.
-
-**Hooks**
-
-Retention: **"Not too short, not too long, and every copy."**
-
-Cross-border: **Residency = where it sleeps. Sovereignty = whose rules it lives under. Localization = it's not allowed to leave home.**
-
-**Quick check:** (1) Purge job cleans main DB only; backups kept indefinitely. Problem? (2) German company, US-owned cloud, Frankfurt DC: which concept explains US law reaching the data?
-
-**Answer:** I said laws apply where data is stored (would point to German law); missed the twist + term: SOVEREIGNTY can follow the US-owned provider (CLOUD Act). Pre-test Q8 SCCs correct. Marked shaky.
-
-</details>
+Covered in the section lesson under [Data retention](#t-3-4-7).
 
 <a name="t-3-4-9"></a>
 **Privacy by design**
@@ -2202,46 +1748,7 @@ Assess privacy risks before processing personal data.
 > On the exam: What it is: an assessment of privacy risks of a new system or processing, done early in requirements and design. GDPR requires a DPIA for high-risk processing.
 Scenario cue: 'a new app will process health data at large scale' → perform a DPIA before building.
 
-<details><summary>Lesson (17 Oct 2026)</summary>
-
-**Privacy by design + PIA / DPIA (taught together)**
-
-**Privacy by design (PbD)**
-
-Build privacy in **from the start** (requirements, design), not bolted on. **Ann Cavoukian**'s **7 principles**:
-
-- **Proactive, not reactive** · **Privacy as the default** (most private settings on by default) · **Embedded into design** · **Full functionality** (privacy AND features) · **End-to-end security** (whole lifecycle) · **Visibility and transparency** · **Respect for the user**
-
-GDPR makes it law: **"data protection by design and by default."**
-
-**PIA / DPIA**
-
-Formal **assessment of privacy risks BEFORE processing**, so problems are fixed in design.
-
-- **PIA** = general term. **DPIA** = GDPR version, **mandatory** when processing is **likely high risk** (large-scale sensitive data, systematic monitoring, location tracking, profiling, biometrics).
-- **Contents:** what data and why; **necessary and proportionate?**; risks to people; **safeguards**.
-- **Link:** PbD = the **principle**; PIA/DPIA = the **process** that checks it.
-
-**On the exam**
-
-- Most private settings by default → **privacy by default**
-- Assess privacy risks before high-risk processing → **DPIA**
-- When? → **early, before processing / during design**
-- **Trap:** a PIA done after launch defeats its purpose.
-
-**Worked example (quick check)**
-
-Facial recognition in stores to track repeat shoppers → **DPIA before launch, mandatory** (biometric special category + systematic monitoring = high risk), plus privacy by design.
-
-**Hook**
-
-**PbD = bake it in. DPIA = taste-test before serving.**
-
-**Quick check:** Store facial recognition to track repeat shoppers: what must it do before launch under GDPR, why?
-
-**Answer:** Bake it in (PbD) + taste (DPIA). Exam answer: mandatory DPIA before launch (biometrics + systematic monitoring = high risk). Pre-test Q9, Q10 correct.
-
-</details>
+Covered in the section lesson under [Privacy by design](#t-3-4-9).
 
 ## 3.5 Data access provisioning
 
@@ -2306,50 +1813,7 @@ Non-human accounts: least privilege, no interactive login, rotated credentials, 
 
 > On the exam: Classic scenario: shared admin service account with its password in a config file → use a vault or managed identity, least privilege, rotation.
 
-<details><summary>Lesson (18 Oct 2026)</summary>
-
-**3.5 Data access provisioning (all 4 topics taught together)**
-
-Who gets access, and making sure it doesn't pile up.
-
-**1. User provisioning: Joiner, Mover, Leaver (JML)**
-
-- **Joiner:** only what the role needs, approved by manager (+ **data owner** for sensitive data), ideally via **RBAC** (access comes with the role).
-- **Mover:** gets the **new** access **and loses the old**. Most often skipped.
-- **Leaver:** **disable all access immediately** (accounts, VPN, badges, SaaS, API keys), ideally **automated** from HR.
-- **Deprovisioning** = formal word for removing access.
-
-**2. Service accounts (non-human: apps, scripts, jobs)**
-
-- **Least privilege** · **no interactive login** · **credentials in a vault, rotated** · **named human owner** (else orphaned, like `svc_reporting` in 2.6).
-
-**3. Reapproval / access recertification**
-
-- **Periodic reviews** (e.g. quarterly): managers/data owners **confirm each person still needs access**; remove the rest.
-- The **safety net** for what JML missed.
-- **Rubber-stamping** ("approve all" without checking) defeats it.
-
-**4. Privilege creep**
-
-- Access **piling up** as people move roles. Fixed by a proper **Mover** step + **recertification**.
-
-**On the exam**
-
-- Moved from Finance to Sales, still has Finance access → **privilege creep** from a missed **Mover** step
-- Fired employee's account active a week later → failed **Leaver / deprovisioning**
-- Quarterly manager review of access → **access recertification**
-- Account for a nightly batch job → **service account** (least privilege, no interactive login, rotated, owned)
-- **Trap:** "approve all" recertification = weakness
-
-**Hook**
-
-**Joiner = give only what's needed. Mover = swap, don't stack. Leaver = cut everything, fast.** Recertification = the yearly checkup.
-
-**Quick check:** HR specialist moves to Marketing; 6 months later she can still view all salaries. What failed, what should catch it?
-
-**Answer:** Mover step failed (old access not removed) -> privilege creep; recertification should catch it. Correct.
-
-</details>
+Covered in the section lesson under [User provisioning](#t-3-5-1).
 
 <a name="t-3-5-3"></a>
 **Reapproval / access recertification**
@@ -2360,50 +1824,7 @@ Periodic reviews to confirm access is still needed.
 Scenario cue: 'how do you detect access that's no longer needed?' → access recertification.
 Catches: privilege creep, orphaned accounts, toxic combinations violating separation of duties.
 
-<details><summary>Lesson (18 Oct 2026)</summary>
-
-**3.5 Data access provisioning (all 4 topics taught together)**
-
-Who gets access, and making sure it doesn't pile up.
-
-**1. User provisioning: Joiner, Mover, Leaver (JML)**
-
-- **Joiner:** only what the role needs, approved by manager (+ **data owner** for sensitive data), ideally via **RBAC** (access comes with the role).
-- **Mover:** gets the **new** access **and loses the old**. Most often skipped.
-- **Leaver:** **disable all access immediately** (accounts, VPN, badges, SaaS, API keys), ideally **automated** from HR.
-- **Deprovisioning** = formal word for removing access.
-
-**2. Service accounts (non-human: apps, scripts, jobs)**
-
-- **Least privilege** · **no interactive login** · **credentials in a vault, rotated** · **named human owner** (else orphaned, like `svc_reporting` in 2.6).
-
-**3. Reapproval / access recertification**
-
-- **Periodic reviews** (e.g. quarterly): managers/data owners **confirm each person still needs access**; remove the rest.
-- The **safety net** for what JML missed.
-- **Rubber-stamping** ("approve all" without checking) defeats it.
-
-**4. Privilege creep**
-
-- Access **piling up** as people move roles. Fixed by a proper **Mover** step + **recertification**.
-
-**On the exam**
-
-- Moved from Finance to Sales, still has Finance access → **privilege creep** from a missed **Mover** step
-- Fired employee's account active a week later → failed **Leaver / deprovisioning**
-- Quarterly manager review of access → **access recertification**
-- Account for a nightly batch job → **service account** (least privilege, no interactive login, rotated, owned)
-- **Trap:** "approve all" recertification = weakness
-
-**Hook**
-
-**Joiner = give only what's needed. Mover = swap, don't stack. Leaver = cut everything, fast.** Recertification = the yearly checkup.
-
-**Quick check:** HR specialist moves to Marketing; 6 months later she can still view all salaries. What failed, what should catch it?
-
-**Answer:** Mover step failed (old access not removed) -> privilege creep; recertification should catch it. Correct.
-
-</details>
+Covered in the section lesson under [User provisioning](#t-3-5-1).
 
 <a name="t-3-5-4"></a>
 **Privilege creep**
@@ -2414,50 +1835,7 @@ Accumulating rights over time as people change roles.
 Scenario cue: 'an employee who moved departments still has finance access' → privilege creep.
 Fix: remove access on role change (mover process), RBAC, regular reviews.
 
-<details><summary>Lesson (18 Oct 2026)</summary>
-
-**3.5 Data access provisioning (all 4 topics taught together)**
-
-Who gets access, and making sure it doesn't pile up.
-
-**1. User provisioning: Joiner, Mover, Leaver (JML)**
-
-- **Joiner:** only what the role needs, approved by manager (+ **data owner** for sensitive data), ideally via **RBAC** (access comes with the role).
-- **Mover:** gets the **new** access **and loses the old**. Most often skipped.
-- **Leaver:** **disable all access immediately** (accounts, VPN, badges, SaaS, API keys), ideally **automated** from HR.
-- **Deprovisioning** = formal word for removing access.
-
-**2. Service accounts (non-human: apps, scripts, jobs)**
-
-- **Least privilege** · **no interactive login** · **credentials in a vault, rotated** · **named human owner** (else orphaned, like `svc_reporting` in 2.6).
-
-**3. Reapproval / access recertification**
-
-- **Periodic reviews** (e.g. quarterly): managers/data owners **confirm each person still needs access**; remove the rest.
-- The **safety net** for what JML missed.
-- **Rubber-stamping** ("approve all" without checking) defeats it.
-
-**4. Privilege creep**
-
-- Access **piling up** as people move roles. Fixed by a proper **Mover** step + **recertification**.
-
-**On the exam**
-
-- Moved from Finance to Sales, still has Finance access → **privilege creep** from a missed **Mover** step
-- Fired employee's account active a week later → failed **Leaver / deprovisioning**
-- Quarterly manager review of access → **access recertification**
-- Account for a nightly batch job → **service account** (least privilege, no interactive login, rotated, owned)
-- **Trap:** "approve all" recertification = weakness
-
-**Hook**
-
-**Joiner = give only what's needed. Mover = swap, don't stack. Leaver = cut everything, fast.** Recertification = the yearly checkup.
-
-**Quick check:** HR specialist moves to Marketing; 6 months later she can still view all salaries. What failed, what should catch it?
-
-**Answer:** Mover step failed (old access not removed) -> privilege creep; recertification should catch it. Correct.
-
-</details>
+Covered in the section lesson under [User provisioning](#t-3-5-1).
 
 ## 3.6 Misuse and abuse cases
 
@@ -2537,63 +1915,7 @@ Intentional, malicious use, from the attacker's point of view.
 Why it matters: shows exactly which controls are needed and which negative tests QA should run.
 Note: the exam often uses misuse and abuse cases almost interchangeably.
 
-<details><summary>Lesson (18 Oct 2026)</summary>
-
-**3.6 Misuse and abuse cases (all 4 taught together)**
-
-Thinking like an attacker **during requirements**.
-
-**1. Misuse case**
-
-How someone could **misuse** the system, **on purpose OR by accident**.
-
-- Accidental: 5 GB upload crashes the server; typo deletes the wrong record; nurse opens the wrong patient.
-- Intentional: attacker tries thousands of passwords.
-- Drawn as the **mirror of a use case** (normal actor vs **mis-actor**).
-
-**2. Abuse case**
-
-**Intentional, malicious** only, from the **attacker's** view (like the evil user story, 3.1).
-
-- *"As an attacker, I change the account ID in the URL to see other customers' orders."*
-
-**Difference:** misuse = accidental or intentional; abuse = always malicious. Every abuse case is a misuse case, not vice versa.
-
-**3. Mitigating control identification**
-
-Every misuse/abuse case must lead to a **security requirement or control** (in requirements, BEFORE code exists; not a patch, which comes after release).
-
-- Password guessing → lockout + rate limiting + MFA
-- ID changed in URL → server-side authorization on every request
-- 5 GB upload → size limit + input validation
-- Nurse/wrong patient → show photo + DOB, require confirmation
-
-A misuse case with no control is unfinished.
-
-**4. Attack trees**
-
-Attacker's **goal** at the **root**, branches = all the ways to reach it.
-
-- Root "Steal customer data" → SQL injection | phish an admin (fake email, fake support call) | steal a backup tape
-- **OR** branches = any one path works; **AND** = all steps needed together.
-- See every path; control the cheapest/easiest first.
-
-**On the exam**
-
-- Accidental or intentional misuse → **misuse case** · malicious, attacker's view → **abuse case**
-- Goal at root, ways as branches → **attack tree**
-- Purpose of a misuse case → **find security requirements/controls**
-- **Trap:** abuse = always malicious; misuse can be an accident.
-
-**Hooks**
-
-**Misuse = "oops or evil." Abuse = "evil only." Attack tree = the attacker's family tree of options.** **Misuse case in → security requirement out.**
-
-**Quick check:** (1) Nurse accidentally views wrong patient record: misuse or abuse? (2) What should come out of every misuse case?
-
-**Answer:** Correct (accident = misuse, not abuse).
-
-</details>
+Covered in the section lesson under [Misuse case](#t-3-6-1).
 
 <a name="t-3-6-3"></a>
 **Mitigating control identification** (review)
@@ -2603,63 +1925,7 @@ Each misuse case leads to a security requirement or control.
 > On the exam: What it is: for every misuse case, decide which control prevents or detects it, and add it as a requirement.
 Chain: misuse case → mitigating control → requirement → test case, tracked in the traceability matrix.
 
-<details><summary>Lesson (18 Oct 2026)</summary>
-
-**3.6 Misuse and abuse cases (all 4 taught together)**
-
-Thinking like an attacker **during requirements**.
-
-**1. Misuse case**
-
-How someone could **misuse** the system, **on purpose OR by accident**.
-
-- Accidental: 5 GB upload crashes the server; typo deletes the wrong record; nurse opens the wrong patient.
-- Intentional: attacker tries thousands of passwords.
-- Drawn as the **mirror of a use case** (normal actor vs **mis-actor**).
-
-**2. Abuse case**
-
-**Intentional, malicious** only, from the **attacker's** view (like the evil user story, 3.1).
-
-- *"As an attacker, I change the account ID in the URL to see other customers' orders."*
-
-**Difference:** misuse = accidental or intentional; abuse = always malicious. Every abuse case is a misuse case, not vice versa.
-
-**3. Mitigating control identification**
-
-Every misuse/abuse case must lead to a **security requirement or control** (in requirements, BEFORE code exists; not a patch, which comes after release).
-
-- Password guessing → lockout + rate limiting + MFA
-- ID changed in URL → server-side authorization on every request
-- 5 GB upload → size limit + input validation
-- Nurse/wrong patient → show photo + DOB, require confirmation
-
-A misuse case with no control is unfinished.
-
-**4. Attack trees**
-
-Attacker's **goal** at the **root**, branches = all the ways to reach it.
-
-- Root "Steal customer data" → SQL injection | phish an admin (fake email, fake support call) | steal a backup tape
-- **OR** branches = any one path works; **AND** = all steps needed together.
-- See every path; control the cheapest/easiest first.
-
-**On the exam**
-
-- Accidental or intentional misuse → **misuse case** · malicious, attacker's view → **abuse case**
-- Goal at root, ways as branches → **attack tree**
-- Purpose of a misuse case → **find security requirements/controls**
-- **Trap:** abuse = always malicious; misuse can be an accident.
-
-**Hooks**
-
-**Misuse = "oops or evil." Abuse = "evil only." Attack tree = the attacker's family tree of options.** **Misuse case in → security requirement out.**
-
-**Quick check:** (1) Nurse accidentally views wrong patient record: misuse or abuse? (2) What should come out of every misuse case?
-
-**Answer:** I said "security patches". Output is a security REQUIREMENT / mitigating control (requirements phase, before code); patches come after release. Marked shaky.
-
-</details>
+Covered in the section lesson under [Misuse case](#t-3-6-1).
 
 <a name="t-3-6-4"></a>
 **Attack trees**
@@ -2669,63 +1935,7 @@ Tree of an attacker's goal broken into ways to achieve it.
 > On the exam: What it is: diagram with the attacker's goal at the root; branches show ways to reach it (AND/OR nodes); leaves are concrete steps.
 Why it matters: helps find the easiest or cheapest attack path and where one control blocks many paths.
 
-<details><summary>Lesson (18 Oct 2026)</summary>
-
-**3.6 Misuse and abuse cases (all 4 taught together)**
-
-Thinking like an attacker **during requirements**.
-
-**1. Misuse case**
-
-How someone could **misuse** the system, **on purpose OR by accident**.
-
-- Accidental: 5 GB upload crashes the server; typo deletes the wrong record; nurse opens the wrong patient.
-- Intentional: attacker tries thousands of passwords.
-- Drawn as the **mirror of a use case** (normal actor vs **mis-actor**).
-
-**2. Abuse case**
-
-**Intentional, malicious** only, from the **attacker's** view (like the evil user story, 3.1).
-
-- *"As an attacker, I change the account ID in the URL to see other customers' orders."*
-
-**Difference:** misuse = accidental or intentional; abuse = always malicious. Every abuse case is a misuse case, not vice versa.
-
-**3. Mitigating control identification**
-
-Every misuse/abuse case must lead to a **security requirement or control** (in requirements, BEFORE code exists; not a patch, which comes after release).
-
-- Password guessing → lockout + rate limiting + MFA
-- ID changed in URL → server-side authorization on every request
-- 5 GB upload → size limit + input validation
-- Nurse/wrong patient → show photo + DOB, require confirmation
-
-A misuse case with no control is unfinished.
-
-**4. Attack trees**
-
-Attacker's **goal** at the **root**, branches = all the ways to reach it.
-
-- Root "Steal customer data" → SQL injection | phish an admin (fake email, fake support call) | steal a backup tape
-- **OR** branches = any one path works; **AND** = all steps needed together.
-- See every path; control the cheapest/easiest first.
-
-**On the exam**
-
-- Accidental or intentional misuse → **misuse case** · malicious, attacker's view → **abuse case**
-- Goal at root, ways as branches → **attack tree**
-- Purpose of a misuse case → **find security requirements/controls**
-- **Trap:** abuse = always malicious; misuse can be an accident.
-
-**Hooks**
-
-**Misuse = "oops or evil." Abuse = "evil only." Attack tree = the attacker's family tree of options.** **Misuse case in → security requirement out.**
-
-**Quick check:** (1) Nurse accidentally views wrong patient record: misuse or abuse? (2) What should come out of every misuse case?
-
-**Answer:** Taught; not directly tested.
-
-</details>
+Covered in the section lesson under [Misuse case](#t-3-6-1).
 
 ## 3.7 Security requirements traceability matrix
 
@@ -2786,45 +1996,7 @@ Every requirement is tested, and every feature traces back to a requirement.
 > On the exam: Forward traceability: requirement → design → code → test (nothing missed). Backward traceability: code or test → requirement (nothing extra).
 Scenario cue: 'a feature exists in code that no requirement asked for' → found through backward traceability; may be a backdoor or gold plating.
 
-<details><summary>Lesson (18 Oct 2026)</summary>
-
-**3.7 Security requirements traceability matrix (all 3 taught together)**
-
-Proving every requirement got built and tested, and nothing extra sneaked in.
-
-**1. SRTM / RTM (RTM from 2.4)**
-
-- **Table** linking each requirement → **design** → **code** → **test cases**; SRTM = security-focused.
-- Row: `SR-07: Lock after 5 failed logins` → design §4.2 → `AuthService.lockout()` → TC-112.
-- **Evidence** for auditors; shows **gaps** (requirement with no test case).
-
-**2. Bidirectional traceability**
-
-- **Forward** (requirement → test): every requirement designed, built, tested. Catches **MISSED** requirements.
-- **Backward** (feature/code → requirement): every feature traces back to a requirement. Catches **UNREQUESTED EXTRAS**.
-
-**3. Gold plating vs scope creep**
-
-- **Gold plating** = **developers add** features nobody asked for. Extra = **untested attack surface**.
-- **Scope creep** = **requirements keep growing** (usually stakeholders) **without change control**.
-- Both appear as **features with no requirement**.
-
-**On the exam**
-
-- Every security requirement tested → **SRTM / forward**
-- Dev adds unrequested admin debug page → **gold plating**, caught by **backward**
-- Stakeholders keep adding features without approval → **scope creep**
-- **Trap:** extras aren't a bonus; they're unreviewed attack surface.
-
-**Hook**
-
-**Forward = nothing missing. Backward = nothing extra.** Gold plating = devs add; scope creep = requirements grow.
-
-**Quick check:** Unrequested "export all users to CSV" button added by a developer to be helpful: name, which traceability direction caught it?
-
-**Answer:** I did not name the direction: BACKWARD (feature → requirement) catches extras; forward catches missed requirements. Marked shaky.
-
-</details>
+Covered in the section lesson under [SRTM / RTM](#t-3-7-1).
 
 <a name="t-3-7-3"></a>
 **Gold plating / scope creep**
@@ -2834,45 +2006,7 @@ Features with no requirement show up as gaps in the matrix.
 > On the exam: Gold plating: developers add features nobody asked for. Scope creep: requirements keep growing during the project.
 Why it matters: unplanned features are untested and unreviewed, adding attack surface.
 
-<details><summary>Lesson (18 Oct 2026)</summary>
-
-**3.7 Security requirements traceability matrix (all 3 taught together)**
-
-Proving every requirement got built and tested, and nothing extra sneaked in.
-
-**1. SRTM / RTM (RTM from 2.4)**
-
-- **Table** linking each requirement → **design** → **code** → **test cases**; SRTM = security-focused.
-- Row: `SR-07: Lock after 5 failed logins` → design §4.2 → `AuthService.lockout()` → TC-112.
-- **Evidence** for auditors; shows **gaps** (requirement with no test case).
-
-**2. Bidirectional traceability**
-
-- **Forward** (requirement → test): every requirement designed, built, tested. Catches **MISSED** requirements.
-- **Backward** (feature/code → requirement): every feature traces back to a requirement. Catches **UNREQUESTED EXTRAS**.
-
-**3. Gold plating vs scope creep**
-
-- **Gold plating** = **developers add** features nobody asked for. Extra = **untested attack surface**.
-- **Scope creep** = **requirements keep growing** (usually stakeholders) **without change control**.
-- Both appear as **features with no requirement**.
-
-**On the exam**
-
-- Every security requirement tested → **SRTM / forward**
-- Dev adds unrequested admin debug page → **gold plating**, caught by **backward**
-- Stakeholders keep adding features without approval → **scope creep**
-- **Trap:** extras aren't a bonus; they're unreviewed attack surface.
-
-**Hook**
-
-**Forward = nothing missing. Backward = nothing extra.** Gold plating = devs add; scope creep = requirements grow.
-
-**Quick check:** Unrequested "export all users to CSV" button added by a developer to be helpful: name, which traceability direction caught it?
-
-**Answer:** Gold plating + attack surface. Correct.
-
-</details>
+Covered in the section lesson under [SRTM / RTM](#t-3-7-1).
 
 ## 3.8 Third-party vendor requirements
 
@@ -2938,51 +2072,7 @@ SOC 2 reports, certifications, questionnaires, attestations.
 > On the exam: Evidence types: independent audit reports (SOC 2 Type II, ISO 27001 certificate), pentest results, questionnaires, SBOMs, attestations (e.g., SSDF).
 Scenario cue: 'which provides the strongest assurance about a vendor?' → an independent third-party audit over a period of time.
 
-<details><summary>Lesson (18 Oct 2026)</summary>
-
-**3.8 Third-party vendor requirements (both taught together)**
-
-How you make vendors secure, and how you check they are.
-
-**1. Security requirements in contracts**
-
-In writing **before signing** (no leverage later; procurement 3.1):
-
-- **Secure development** (secure SDLC, e.g. SSDF; tests code)
-- **Patching SLA** (critical vulns fixed within X days)
-- **Breach notification** to YOU within X hours (so you meet GDPR 72h)
-- **Right to audit**
-- **Data handling:** residency; return/deletion at end with certificate (2.6); **DPA** (3.4)
-- **SBOM**
-- **Flow-down** to their subcontractors
-
-**2. Vendor assurance (proof)**
-
-- **SOC 2:** independent auditor's report on security controls.
-  - **Type I** = controls **designed** properly at **one point in time** (snapshot)
-  - **Type II** = controls **worked over a period** (6–12 months) → **stronger**
-  - **SOC 1** = financial reporting controls; **SOC 3** = short public summary
-- **Certifications:** ISO 27001, PCI DSS, FedRAMP (US gov cloud)
-- **Questionnaires:** SIG, CSA CAIQ
-- **Attestations:** vendor formally states in writing it complies (SSDF attestation, 2.2)
-
-**On the exam**
-
-- Clause to inspect vendor security → **right to audit**
-- Best evidence controls operated over time → **SOC 2 Type II**
-- Designed properly at a single point → **SOC 2 Type I**
-- Vendor tells you about breaches within 24h → **breach notification clause**
-- **Trap:** Type II > Type I.
-
-**Hook**
-
-**Type I = a photo. Type II = a video.**
-
-**Quick check:** Vendor A: SOC 2 Type I; Vendor B: SOC 2 Type II over 12 months. Stronger assurance?
-
-**Answer:** Vendor B: track record over time. Correct.
-
-</details>
+Covered in the section lesson under [Security requirements in contracts](#t-3-8-1).
 
 ## 3.AI AI additions in the current outline
 
@@ -3047,49 +2137,7 @@ Non-functional requirements setting acceptable error and bias rates.
 > On the exam: What it is: measurable non-functional requirements like 'factual error rate under 2% on the evaluation set' or 'no group's approval rate differs by more than 5%'.
 Why it matters: without a threshold nobody can test or enforce it.
 
-<details><summary>Lesson (18 Oct 2026)</summary>
-
-**3.AI AI requirements (all 4 taught together)**
-
-Writing requirements for AI features.
-
-**1. Excessive agency (from 2.AI)**
-
-Stop agents acting beyond what they should: **least privilege** for tools, **human approval** for high-impact actions (payments, deletions, email), action allow-list. *"Bot may look up orders; refunds over $50 need human approval."*
-
-**2. Hallucination and bias thresholds (like AI build-break, 2.AI)**
-
-**Non-functional** requirements with **numbers**, written early, testable. *"Hallucination &lt; 2% on eval set." "Approval rates across age groups differ ≤ 5%."* "Accurate and fair" alone is untestable.
-
-**3. Function creep (new)**
-
-AI use **quietly expands beyond its approved purpose**. *Visitor-counting camera reused to identify shoppers; car-counting traffic AI used by police to track people.*
-
-- = **purpose limitation** (3.4) for AI. **Requirement:** document **approved scope**; any new use needs **new risk assessment / DPIA + approval**.
-- vs **scope creep** (3.7): function creep = how an EXISTING system gets **used**; scope creep = new features being built.
-
-**4. Abuse cases for jailbreaks and prompt injection**
-
-Misuse/abuse cases (3.6) for AI: *"As an attacker, I trick the chatbot into ignoring its rules to reveal other customers' orders."* Each → a requirement: input/output filtering, no secrets in system prompts, least privilege, human approval, red-team testing.
-
-- **Jailbreak** = trick model into breaking **safety rules**. **Prompt injection** = sneak in **instructions** overriding the developer's (direct/indirect).
-
-**On the exam**
-
-- Approved for one purpose, reused without review → **function creep**
-- Cap on AI error rate → **hallucination threshold** (non-functional)
-- Agent sends emails without approval → **excessive agency**
-- Attacker-view chatbot scenario → **abuse case for prompt injection/jailbreak**
-
-**Hook**
-
-**Function creep = the AI's job description grows on its own.**
-
-**Quick check:** Traffic AI approved to count cars; police later use it to track specific people, no review. Name + preventing requirement?
-
-**Answer:** Function creep; purpose limitation (document approved scope; new use needs DPIA + approval). Correct.
-
-</details>
+Covered in the section lesson under [Excessive agency](#t-3-ai-1).
 
 <a name="t-3-ai-3"></a>
 **Function creep**
@@ -3099,49 +2147,7 @@ AI use expanding beyond its scoped business case.
 > On the exam: What it is: an AI system gradually gets used for things it wasn't designed or approved for.
 Scenario cue: 'an FAQ bot now gives medical advice' → function creep; reassess risk and requirements.
 
-<details><summary>Lesson (18 Oct 2026)</summary>
-
-**3.AI AI requirements (all 4 taught together)**
-
-Writing requirements for AI features.
-
-**1. Excessive agency (from 2.AI)**
-
-Stop agents acting beyond what they should: **least privilege** for tools, **human approval** for high-impact actions (payments, deletions, email), action allow-list. *"Bot may look up orders; refunds over $50 need human approval."*
-
-**2. Hallucination and bias thresholds (like AI build-break, 2.AI)**
-
-**Non-functional** requirements with **numbers**, written early, testable. *"Hallucination &lt; 2% on eval set." "Approval rates across age groups differ ≤ 5%."* "Accurate and fair" alone is untestable.
-
-**3. Function creep (new)**
-
-AI use **quietly expands beyond its approved purpose**. *Visitor-counting camera reused to identify shoppers; car-counting traffic AI used by police to track people.*
-
-- = **purpose limitation** (3.4) for AI. **Requirement:** document **approved scope**; any new use needs **new risk assessment / DPIA + approval**.
-- vs **scope creep** (3.7): function creep = how an EXISTING system gets **used**; scope creep = new features being built.
-
-**4. Abuse cases for jailbreaks and prompt injection**
-
-Misuse/abuse cases (3.6) for AI: *"As an attacker, I trick the chatbot into ignoring its rules to reveal other customers' orders."* Each → a requirement: input/output filtering, no secrets in system prompts, least privilege, human approval, red-team testing.
-
-- **Jailbreak** = trick model into breaking **safety rules**. **Prompt injection** = sneak in **instructions** overriding the developer's (direct/indirect).
-
-**On the exam**
-
-- Approved for one purpose, reused without review → **function creep**
-- Cap on AI error rate → **hallucination threshold** (non-functional)
-- Agent sends emails without approval → **excessive agency**
-- Attacker-view chatbot scenario → **abuse case for prompt injection/jailbreak**
-
-**Hook**
-
-**Function creep = the AI's job description grows on its own.**
-
-**Quick check:** Traffic AI approved to count cars; police later use it to track specific people, no review. Name + preventing requirement?
-
-**Answer:** Function creep; purpose limitation (document approved scope; new use needs DPIA + approval). Correct.
-
-</details>
+Covered in the section lesson under [Excessive agency](#t-3-ai-1).
 
 <a name="t-3-ai-4"></a>
 **Abuse cases for jailbreaks and prompt injection**
@@ -3151,46 +2157,4 @@ Misuse cases targeting chatbots and inference engines.
 > On the exam: Example abuse cases: 'user tells chatbot to ignore its rules', 'hidden instruction in an uploaded document makes the AI leak data'.
 Why it matters: they become requirements (input/output filtering, privilege limits) and test cases.
 
-<details><summary>Lesson (18 Oct 2026)</summary>
-
-**3.AI AI requirements (all 4 taught together)**
-
-Writing requirements for AI features.
-
-**1. Excessive agency (from 2.AI)**
-
-Stop agents acting beyond what they should: **least privilege** for tools, **human approval** for high-impact actions (payments, deletions, email), action allow-list. *"Bot may look up orders; refunds over $50 need human approval."*
-
-**2. Hallucination and bias thresholds (like AI build-break, 2.AI)**
-
-**Non-functional** requirements with **numbers**, written early, testable. *"Hallucination &lt; 2% on eval set." "Approval rates across age groups differ ≤ 5%."* "Accurate and fair" alone is untestable.
-
-**3. Function creep (new)**
-
-AI use **quietly expands beyond its approved purpose**. *Visitor-counting camera reused to identify shoppers; car-counting traffic AI used by police to track people.*
-
-- = **purpose limitation** (3.4) for AI. **Requirement:** document **approved scope**; any new use needs **new risk assessment / DPIA + approval**.
-- vs **scope creep** (3.7): function creep = how an EXISTING system gets **used**; scope creep = new features being built.
-
-**4. Abuse cases for jailbreaks and prompt injection**
-
-Misuse/abuse cases (3.6) for AI: *"As an attacker, I trick the chatbot into ignoring its rules to reveal other customers' orders."* Each → a requirement: input/output filtering, no secrets in system prompts, least privilege, human approval, red-team testing.
-
-- **Jailbreak** = trick model into breaking **safety rules**. **Prompt injection** = sneak in **instructions** overriding the developer's (direct/indirect).
-
-**On the exam**
-
-- Approved for one purpose, reused without review → **function creep**
-- Cap on AI error rate → **hallucination threshold** (non-functional)
-- Agent sends emails without approval → **excessive agency**
-- Attacker-view chatbot scenario → **abuse case for prompt injection/jailbreak**
-
-**Hook**
-
-**Function creep = the AI's job description grows on its own.**
-
-**Quick check:** Traffic AI approved to count cars; police later use it to track specific people, no review. Name + preventing requirement?
-
-**Answer:** Function creep; purpose limitation (document approved scope; new use needs DPIA + approval). Correct.
-
-</details>
+Covered in the section lesson under [Excessive agency](#t-3-ai-1).
