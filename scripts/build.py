@@ -142,6 +142,8 @@ def build(data_dir: Path, out: Path, year: int | None) -> dict:
         for sid, stitle, terms in dom["s"]:
             lines += [f"## {sid} {stitle}", ""]
             section_tips = tips.get(sid) or []
+            # Some sections were taught as one lesson saved under every term: print it once.
+            shown_bodies: dict[str, tuple[str, str]] = {}
             for i, (term, expl) in enumerate(terms, 1):
                 tid = f"{sid}.{i}"
                 known_ids.add(tid)
@@ -169,6 +171,15 @@ def build(data_dir: Path, out: Path, year: int | None) -> dict:
                     link = (term, dom, sid, stitle, tid)
                     (by_date[day].append(link) if day else undated.append(link))
                     summary = f"Lesson ({day:%d %b %Y})" if day else "Lesson"
+                    body = lesson.get("body", "")
+                    if body in shown_bodies:
+                        first_id, first_term = shown_bodies[body]
+                        lines += [
+                            f"Covered in the section lesson under [{esc(first_term)}](#{anchor(first_id)}).",
+                            "",
+                        ]
+                        continue
+                    shown_bodies[body] = (tid, term)
                     lines += [
                         f"<details><summary>{summary}</summary>",
                         "",
