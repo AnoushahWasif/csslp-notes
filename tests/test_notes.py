@@ -85,8 +85,9 @@ def test_reads_the_glossary(write_notes: Write) -> None:
         ("Batch", "9. Something else (5.1.3)"),
         ("Batch", "9. Race conditions / TOCTOU"),
         ("Batch 1 (topics 1–3)", "3. Something else"),
+        ("Batch 1 (topics 1, 3)", "3. Something else"),
     ],
-    ids=["topic number", "term id", "same name", "topic range"],
+    ids=["topic number", "term id", "same name", "topic range", "topic list"],
 )
 def test_a_lesson_topic_goes_to_the_term_it_names(
     write_notes: Write, first_line: str, heading: str

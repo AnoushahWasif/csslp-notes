@@ -15,7 +15,7 @@ NUMBERED = re.compile(r"\*\*(\d{1,2})\. ([^*]+)\*\*|\*\*(\d{1,2})\. ([^*]+):\*\*
 SECTION_DIVIDER = re.compile(r"\*\*\d\.(?:\d+|AI) [^*]+\*\*")
 TERM_ID = re.compile(r"\((\d\.(?:\d+|AI)\.\d+)\)")
 TOPIC = re.compile(r"\(topic (\d+)\)")
-TOPIC_RANGE = re.compile(r"\(topics (\d+)\s*[–-]\s*(\d+)\)")
+BATCH = re.compile(r"\(topics ([^)]+)\)")
 GLOSSARY_ITEM = re.compile(r"- \*\*(.+?)\*\*(.*)")
 
 Lines = list[tuple[int, str]]
@@ -118,8 +118,7 @@ def term_pieces(term: Term, terms: dict[str, Term]) -> Iterator[Piece]:
         return
     lesson = without_quick_checks(term.body[opened + 1 :])
     first = next((text for _, text in lesson if text.strip()), "")
-    batch = TOPIC_RANGE.search(first)
-    topics = range(int(batch[1]), int(batch[2]) + 1) if batch else range(0)
+    topics = batch_topics(first)
 
     owner, heading, start = term, "Lesson", term.line
     part: Lines = []
@@ -144,8 +143,19 @@ def term_pieces(term: Term, terms: dict[str, Term]) -> Iterator[Piece]:
         yield make_piece(owner, heading, start, part)
 
 
+def batch_topics(title: str) -> set[int]:
+    """The term numbers in a batch title, such as "(topics 4–6)" or "(topics 8, 9, 23)"."""
+    found = BATCH.search(title)
+    topics: set[int] = set()
+    for first, last in re.findall(
+        r"(\d+)(?:\s*[–-]\s*(\d+))?", found[1] if found else ""
+    ):
+        topics.update(range(int(first), int(last or first) + 1))
+    return topics
+
+
 def named_term(
-    number: int, title: str, holder: Term, topics: range, terms: dict[str, Term]
+    number: int, title: str, holder: Term, topics: set[int], terms: dict[str, Term]
 ) -> Term:
     """The term a numbered lesson heading is about.
 
