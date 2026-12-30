@@ -30,9 +30,29 @@ glossary.md   acronyms, short definitions and lists to memorise, grouped by sect
 review.md     every term marked shaky, with its explanation
 log/          one file per study day, listing the lessons written that day
 scripts/      build.py, which regenerates all of the above from my tracker export
+ask/          the search command, with its tests in tests/
 ```
 
 Inside a domain file, a term marked "(review)" is one I rated shaky. Where a term has a lesson, it sits in a collapsed "Lesson" block with a quick check and its answer.
+
+## Searching the notes
+
+`ask` searches the notes from the terminal and shows where each match is. It needs [uv](https://docs.astral.sh/uv/), and runs offline once installed.
+
+```
+> uv run ask "SLE vs ALE?" --top 2
+1. SLE, ARO, ALE (marked shaky)
+   2.8 Integrated risk management
+   SLE, ARO, ALE - AV = Asset Value ($). EF = Exposure Factor = % of value lost in ONE incident (decimal). ARO = Annualized Rate of Occurrence = times per year (twice/yr = 2; once every 4 yrs = 0.25). - SLE (Single Loss Expectancy) = AV x EF...
+   domains/02-secure-software-lifecycle-management.md:3703
+
+2. SLE / ALE
+   Glossary, 2.8 Integrated risk management
+   SLE / ALE (Risk math): SLE = AV x EF; ALE = SLE x ARO (once in 4 yrs = 0.25).
+   glossary.md:487
+```
+
+It matches words, not meaning: "SP 800-88" works, "how do I wipe a disk" doesn't. It also shows the closest match even when the notes don't really cover the question. [How it works](docs/ARCHITECTURE.md) has the design and what comes next.
 
 ## About the "On the exam" tips
 
