@@ -9,6 +9,7 @@ from pathlib import Path
 ANCHOR = re.compile(r'<a name="t-([^"]+)"></a>')
 SECTION = re.compile(r"## (\S+) (.+)")
 TITLE = re.compile(r"\*\*(.+)\*\*( \(review\))?")
+HEADING = re.compile(r"\*\*[^*]+\*\*")
 # A lesson topic is either a heading of its own or the start of a line: "**7. WAF (7.11.2):** text".
 NUMBERED = re.compile(r"\*\*(\d{1,2})\. ([^*]+)\*\*|\*\*(\d{1,2})\. ([^*]+):\*\*(.+)")
 SECTION_DIVIDER = re.compile(r"\*\*\d\.(?:\d+|AI) [^*]+\*\*")
@@ -126,7 +127,7 @@ def term_pieces(term: Term, terms: dict[str, Term]) -> Iterator[Piece]:
     for number, text in lesson:
         found = NUMBERED.fullmatch(text.strip())
         if found or (split and text.strip() == "**On the exam**"):
-            if has_text(part):
+            if has_text(part, split):
                 yield make_piece(owner, heading, start, part)
             owner, heading, start, part, split = term, "On the exam", number, [], True
             if found:
@@ -139,7 +140,7 @@ def term_pieces(term: Term, terms: dict[str, Term]) -> Iterator[Piece]:
             if not part and not split:
                 start = number
             part.append((number, text))
-    if has_text(part):
+    if has_text(part, split):
         yield make_piece(owner, heading, start, part)
 
 
@@ -181,15 +182,18 @@ def without_quick_checks(lesson: Lines) -> Lines:
             text.startswith("**") and "quick check" in text.lower()
         ):
             skipping = True
-        elif TITLE.fullmatch(text) and text.count("**") == 2:
+        elif HEADING.fullmatch(text):
             skipping = False
         if not skipping:
             kept.append((number, line))
     return kept
 
 
-def has_text(part: Lines) -> bool:
-    return any(t.strip() and not TITLE.fullmatch(t.strip()) for _, t in part)
+def has_text(part: Lines, in_topic: bool) -> bool:
+    """Before the first topic there is often just the lesson's own heading."""
+    return any(
+        t.strip() and (in_topic or not HEADING.fullmatch(t.strip())) for _, t in part
+    )
 
 
 def make_piece(term: Term, heading: str, line: int, part: Lines) -> Piece:

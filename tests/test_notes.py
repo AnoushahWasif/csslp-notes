@@ -214,3 +214,11 @@ def test_reads_every_term_in_the_real_notes() -> None:
     assert len({p.key for p in pieces if p.path != "glossary.md"}) == anchors
     assert all(p.text for p in pieces)
     assert under(pieces, "Access control models (topic 27)").key == "5.1.27"
+
+
+@pytest.mark.parametrize("line", ["**Agent** inside the **app**", "**Deter = scare.**"])
+def test_keeps_a_topic_written_in_bold(write_notes: Write, line: str) -> None:
+    text = domain(
+        term("5-1-1", "Holder", lesson(f"**Batch**\n\n**1. IAST**\n\n{line}"))
+    )
+    assert under(load(write_notes(text)), "IAST").text == line.replace("**", "")
