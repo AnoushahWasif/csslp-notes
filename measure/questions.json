@@ -1,0 +1,585 @@
+[
+  {
+    "question": "How do you destroy an old hard drive?",
+    "terms": [
+      "2.6.7"
+    ],
+    "final": true,
+    "url": "https://security.stackexchange.com/q/11313",
+    "author": "Xonatron",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "question": "How can I reliably erase all information on a hard drive?",
+    "terms": [
+      "2.6.7",
+      "3.3.11"
+    ],
+    "final": false,
+    "url": "https://security.stackexchange.com/q/5749",
+    "author": "nealmcb",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "question": "What is a threat model, and how do I make one?",
+    "terms": [
+      "4.4.1"
+    ],
+    "final": false,
+    "url": "https://security.stackexchange.com/q/225012",
+    "author": "user163495",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "question": "Difference between STRIDE and Mitre ATTACK",
+    "terms": [
+      "4.4.3"
+    ],
+    "final": true,
+    "url": "https://security.stackexchange.com/q/184083",
+    "author": "pzirkind",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "question": "What is the difference between RBAC and DAC/ACL?",
+    "terms": [
+      "5.1.27"
+    ],
+    "final": false,
+    "url": "https://security.stackexchange.com/q/346",
+    "author": "AviD",
+    "license": "CC BY-SA 2.5"
+  },
+  {
+    "question": "Difference Between OAUTH, OpenID and OPENID Connect in very simple term?",
+    "terms": [
+      "1.1.17"
+    ],
+    "final": false,
+    "url": "https://security.stackexchange.com/q/44611",
+    "author": "Imran Qadir Baksh - Baloch",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "question": "Authentication versus Authorisation",
+    "terms": [
+      "1.1.13",
+      "1.1.19",
+      "1.1.24"
+    ],
+    "final": false,
+    "url": "https://security.stackexchange.com/q/220069",
+    "author": "Sachin Yadav",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "question": "How to securely hash passwords?",
+    "terms": [
+      "5.1.23"
+    ],
+    "final": true,
+    "url": "https://security.stackexchange.com/q/211",
+    "author": "AviD",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "question": "What are rainbow tables and how are they used?",
+    "terms": [
+      "5.1.46"
+    ],
+    "final": false,
+    "url": "https://security.stackexchange.com/q/379",
+    "author": "AviD",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "question": "Why are salted hashes more secure for password storage?",
+    "terms": [
+      "5.1.31",
+      "5.1.23"
+    ],
+    "final": true,
+    "url": "https://security.stackexchange.com/q/51959",
+    "author": "user40448",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "question": "Why are hash functions one way? If I know the algorithm, why can't I calculate the input from it?",
+    "terms": [
+      "1.1.4"
+    ],
+    "final": false,
+    "url": "https://security.stackexchange.com/q/11717",
+    "author": "Mucker",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "question": "How does SSL/TLS work?",
+    "terms": [
+      "5.1.29"
+    ],
+    "final": false,
+    "url": "https://security.stackexchange.com/q/20803",
+    "author": "Polynomial",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "question": "How can I explain SQL injection without technical jargon?",
+    "terms": [
+      "5.1.7"
+    ],
+    "final": true,
+    "url": "https://security.stackexchange.com/q/25684",
+    "author": "torayeff",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "question": "Difference between XSS and CSRF?",
+    "terms": [
+      "5.1.33",
+      "5.1.34"
+    ],
+    "final": false,
+    "url": "https://security.stackexchange.com/q/138987",
+    "author": "codeur",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "question": "How to explain buffer overflow to a layman",
+    "terms": [
+      "5.1.38"
+    ],
+    "final": false,
+    "url": "https://security.stackexchange.com/q/53878",
+    "author": "KnightOfNi",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "question": "What is the most hardened set of options for GCC compiling C/C++?",
+    "terms": [
+      "5.6.3"
+    ],
+    "final": false,
+    "url": "https://security.stackexchange.com/q/24444",
+    "author": "rook",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "question": "Is it possible to plan for race conditions?",
+    "terms": [
+      "5.1.2"
+    ],
+    "final": false,
+    "url": "https://security.stackexchange.com/q/118499",
+    "author": "user104787",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "question": "What is the purpose of a fuzzer?",
+    "terms": [
+      "6.2.7"
+    ],
+    "final": false,
+    "url": "https://security.stackexchange.com/q/21305",
+    "author": "Digital fire",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "question": "Web server attack methodology: why bother with manual tests if vulnerability scanner does it all?",
+    "terms": [
+      "6.2.5"
+    ],
+    "final": false,
+    "url": "https://security.stackexchange.com/q/226600",
+    "author": "botanga",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "question": "What is sandboxing?",
+    "terms": [
+      "5.1.18"
+    ],
+    "final": true,
+    "url": "https://security.stackexchange.com/q/5334",
+    "author": "jrdioko",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "question": "Any comprehensive solutions for binary code protection and anti-reverse-engineering?",
+    "terms": [
+      "5.6.6"
+    ],
+    "final": true,
+    "url": "https://security.stackexchange.com/q/1069",
+    "author": "Weber",
+    "license": "CC BY-SA"
+  },
+  {
+    "question": "How valuable is secrecy of an algorithm?",
+    "terms": [
+      "1.2.14"
+    ],
+    "final": true,
+    "url": "https://security.stackexchange.com/q/24449",
+    "author": "tylerl",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "question": "What is a Web Application Firewall?",
+    "terms": [
+      "7.11.2"
+    ],
+    "final": true,
+    "url": "https://security.stackexchange.com/q/397",
+    "author": "Sim",
+    "license": "CC BY-SA 2.5"
+  },
+  {
+    "question": "Difference between IDS and IPS and Firewall",
+    "terms": [
+      "7.7.3"
+    ],
+    "final": true,
+    "url": "https://security.stackexchange.com/q/44931",
+    "author": "user15194",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "question": "What are the differences between TPM and HSM?",
+    "terms": [
+      "4.3.8",
+      "7.4.3"
+    ],
+    "final": false,
+    "url": "https://security.stackexchange.com/q/88744",
+    "author": "Ali",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "question": "How to hijack a session?",
+    "terms": [
+      "5.1.43",
+      "5.1.12"
+    ],
+    "final": true,
+    "url": "https://security.stackexchange.com/q/2087",
+    "author": "Steve",
+    "license": "CC BY-SA 2.5"
+  },
+  {
+    "question": "Does a CSRF cookie need to be HttpOnly?",
+    "terms": [
+      "5.1.13"
+    ],
+    "final": false,
+    "url": "https://security.stackexchange.com/q/175536",
+    "author": "alecxe",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "question": "Security risks of fetching user-supplied URLs",
+    "terms": [
+      "5.1.40"
+    ],
+    "final": false,
+    "url": "https://security.stackexchange.com/q/230514",
+    "author": "Heinzi",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "question": "Is Docker more secure than VMs or bare metal?",
+    "terms": [
+      "4.3.6"
+    ],
+    "final": false,
+    "url": "https://security.stackexchange.com/q/169642",
+    "author": "Arseni Mourzenko",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "question": "How do big cloud providers guard against VM escape attacks?",
+    "terms": [
+      "4.3.5",
+      "4.3.20"
+    ],
+    "final": true,
+    "url": "https://security.stackexchange.com/q/130274",
+    "author": "mostlyinformed",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "question": "What are security issues which are specific to cloud computing?",
+    "terms": [
+      "4.1.26",
+      "4.1.34"
+    ],
+    "final": false,
+    "url": "https://security.stackexchange.com/q/341",
+    "author": "rem",
+    "license": "CC BY-SA 2.5"
+  },
+  {
+    "question": "Is gender considered PII (Personally Identifiable Information) under the GDPR?",
+    "terms": [
+      "3.3.9"
+    ],
+    "final": true,
+    "url": "https://security.stackexchange.com/q/185974",
+    "author": "sclarke",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "question": "Is ignoring a threat you cannot defend from a valid strategy?",
+    "terms": [
+      "2.8.19"
+    ],
+    "final": false,
+    "url": "https://security.stackexchange.com/q/123028",
+    "author": "joojaa",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "question": "When can I commit a Private Key to source control?",
+    "terms": [
+      "7.4.1",
+      "8.3.4"
+    ],
+    "final": true,
+    "url": "https://security.stackexchange.com/q/105823",
+    "author": "Nathan Basanese",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "question": "Safely load a pickle file?",
+    "terms": [
+      "5.1.41"
+    ],
+    "final": false,
+    "url": "https://security.stackexchange.com/q/183966",
+    "author": "Pro",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "question": "Why do I need Kerberos when I could just use a username and password to access services?",
+    "terms": [
+      "1.1.26"
+    ],
+    "final": false,
+    "url": "https://security.stackexchange.com/q/130562",
+    "author": "Minaj",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "question": "Can you prove that an open source program is running the same code that it claims to be?",
+    "terms": [
+      "5.6.5"
+    ],
+    "final": false,
+    "url": "https://security.stackexchange.com/q/64324",
+    "author": "puser",
+    "license": "CC BY-SA"
+  },
+  {
+    "question": "Why is the Access-Control-Allow-Origin header necessary?",
+    "terms": [
+      "4.2.8"
+    ],
+    "final": false,
+    "url": "https://security.stackexchange.com/q/43639",
+    "author": "Mark Amery",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "question": "Why would properly logging full http requests be bad practice?",
+    "terms": [
+      "5.1.11"
+    ],
+    "final": false,
+    "url": "https://security.stackexchange.com/q/119004",
+    "author": "niilzon",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "question": "Standards for secure key backup of master keys with secret sharing",
+    "terms": [
+      "1.2.8"
+    ],
+    "final": false,
+    "url": "https://security.stackexchange.com/q/32714",
+    "author": "Nakedible",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "question": "How to fairly pay out bug bounties without going over budget?",
+    "terms": [
+      "6.1.15"
+    ],
+    "final": true,
+    "url": "https://security.stackexchange.com/q/225730",
+    "author": "Chimarr",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "question": "Why is it not recommended to permanently use the root account for all tasks?",
+    "terms": [
+      "1.2.2"
+    ],
+    "final": false,
+    "url": "https://security.stackexchange.com/q/245552",
+    "author": "gaazkam",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "question": "How to handle 3rd party vulnerable code?",
+    "terms": [
+      "5.5.3",
+      "8.1.4",
+      "8.1.7"
+    ],
+    "final": false,
+    "url": "https://security.stackexchange.com/q/150585",
+    "author": "wonder",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "question": "Does https prevent man in the middle attacks by proxy server?",
+    "terms": [
+      "5.1.44",
+      "5.1.29"
+    ],
+    "final": false,
+    "url": "https://security.stackexchange.com/q/8145",
+    "author": "jojo",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "question": "Using \"canaries\" to detect intrusion?",
+    "terms": [
+      "7.7.8"
+    ],
+    "final": false,
+    "url": "https://security.stackexchange.com/q/9996",
+    "author": "bstpierre",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "question": "In what ways does Full or Partial Homomorphic Encryption benefit the cloud?",
+    "terms": [],
+    "final": false,
+    "url": "https://security.stackexchange.com/q/3728",
+    "author": "makerofthings7",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "question": "Can a malicious Tor exit node perform a HTTPS man-in-the-middle attack to see/modify your HTTPS traffic?",
+    "terms": [],
+    "final": true,
+    "url": "https://security.stackexchange.com/q/79438",
+    "author": "user21377",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "question": "Is it dangerous to post my MAC address publicly?",
+    "terms": [],
+    "final": true,
+    "url": "https://security.stackexchange.com/q/67893",
+    "author": "Shelvacu",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "question": "Is it bad practice to use your real name online?",
+    "terms": [],
+    "final": false,
+    "url": "https://security.stackexchange.com/q/46569",
+    "author": "blade19899",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "question": "Are powerline ethernet adapters inherently secure?",
+    "terms": [],
+    "final": true,
+    "url": "https://security.stackexchange.com/q/9725",
+    "author": "v15",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "question": "Is Telegram secure?",
+    "terms": [],
+    "final": false,
+    "url": "https://security.stackexchange.com/q/49782",
+    "author": "ilazgo",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "question": "Is using 'dot' and 'at' in email addresses in public text still useful?",
+    "terms": [],
+    "final": false,
+    "url": "https://security.stackexchange.com/q/45041",
+    "author": "n611x007",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "question": "Can I scratch off the magnetic strip off a debit card to only allow chip and PIN?",
+    "terms": [],
+    "final": false,
+    "url": "https://security.stackexchange.com/q/66977",
+    "author": "Brian",
+    "license": "CC BY-SA"
+  },
+  {
+    "question": "Can someone steal money from my bank account if they know my IBAN and personal details?",
+    "terms": [],
+    "final": true,
+    "url": "https://security.stackexchange.com/q/6598",
+    "author": "Gess",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "question": "How can vending machines be hacked? And how can I prevent it?",
+    "terms": [],
+    "final": false,
+    "url": "https://security.stackexchange.com/q/23755",
+    "author": "Mawg",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "question": "How safe is WireGuard VPN for production in its current state?",
+    "terms": [],
+    "final": false,
+    "url": "https://security.stackexchange.com/q/183189",
+    "author": "user1876484",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "question": "How does the authentication in the new UK £1 coin work?",
+    "terms": [],
+    "final": false,
+    "url": "https://security.stackexchange.com/q/53673",
+    "author": "Colin Pickard",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "question": "How does a country block its citizens from accessing a site?",
+    "terms": [],
+    "final": false,
+    "url": "https://security.stackexchange.com/q/54783",
+    "author": "blended",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "question": "How to find out that a NIC is in promiscuous mode on a LAN?",
+    "terms": [],
+    "final": false,
+    "url": "https://security.stackexchange.com/q/3630",
+    "author": "LanceBaynes",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "question": "Why shouldn't I bring a computer to a key-signing party?",
+    "terms": [],
+    "final": true,
+    "url": "https://security.stackexchange.com/q/126533",
+    "author": "Jules",
+    "license": "CC BY-SA 4.0"
+  }
+]

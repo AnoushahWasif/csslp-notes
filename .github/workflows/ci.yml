@@ -26,7 +26,7 @@ jobs:
       - run: uv sync --locked
       - run: uv run ruff check .
       - run: uv run ruff format --check .
-      - run: uv run mypy ask tests
+      - run: uv run mypy ask tests measure
       - run: uv run pytest
       - run: uv export --frozen --quiet --no-dev --no-emit-project --output-file requirements.txt
       - run: uv run pip-audit --requirement requirements.txt --no-deps --disable-pip

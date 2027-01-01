@@ -36,6 +36,7 @@ strict = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 addopts = "--strict-markers --cov=ask --cov-report=term-missing --cov-fail-under=90"
 
 [dependency-groups]

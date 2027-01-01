@@ -26,6 +26,24 @@ There are 615 terms, but the lessons don't line up with them one to one:
 - A lesson that covers several sections is saved under each one. Only one copy is searched, because repeats would skew the ranking.
 - Quick checks are skipped. They hold my first answers, and some were wrong.
 
+## How good it is
+
+The test is 60 real questions from [Security Stack Exchange](https://security.stackexchange.com): 45 the notes should answer and 15 they don't cover. The right terms were picked from the list of term titles before any search was run, and haven't been changed since. The questions and links are in `measure/questions.json`.
+
+Word search on the 40 questions used for tuning:
+
+| Measure | Result |
+|---|---:|
+| Right term first | 13 of 30 |
+| Right term in the top 5 | 19 of 30 |
+| Says "not in the notes" when they don't cover it | 0 of 10 |
+
+The other 20 are set aside for the final numbers and haven't been scored. With sets this small, one question moves a score by 3 points or more, so only a clear gain counts.
+
+Two kinds of miss stand out. Everyday words get in the way ("What is the purpose of a fuzzer?" finds "Purpose limitation and consent"), and word forms don't match ("fuzzer" isn't "fuzzing").
+
+To run it: `uv run python measure/score.py`
+
 ## Decisions
 
 | Decision | Why | Cost |
@@ -48,6 +66,5 @@ There are 615 terms, but the lessons don't line up with them one to one:
 
 ## Still to come
 
-1. 60 questions I write by hand, 15 of them on things the notes don't cover, and a score for word search.
-2. Search by meaning, kept only if it beats that score.
-3. Short answers from a model running on the laptop, with sources checked, and "not in your notes" when there's no good match.
+1. Search by meaning, kept only if it beats the word search score above.
+2. Short answers from a model running on the laptop, with sources checked, and "not in your notes" when there's no good match.
