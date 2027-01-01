@@ -31,6 +31,7 @@ review.md     every term marked shaky, with its explanation
 log/          one file per study day, listing the lessons written that day
 scripts/      build.py, which regenerates all of the above from my tracker export
 ask/          the search command, with its tests in tests/
+measure/      real questions and a script that scores the search
 ```
 
 Inside a domain file, a term marked "(review)" is one I rated shaky. Where a term has a lesson, it sits in a collapsed "Lesson" block with a quick check and its answer.
@@ -52,7 +53,7 @@ Inside a domain file, a term marked "(review)" is one I rated shaky. Where a ter
    glossary.md:487
 ```
 
-It matches words, not meaning: "SP 800-88" works, "how do I wipe a disk" doesn't. It also shows the closest match even when the notes don't really cover the question. [How it works](docs/ARCHITECTURE.md) has the design and what comes next.
+It matches words, not meaning: "SP 800-88" works, "how do I wipe a disk" doesn't. It also shows the closest match even when the notes don't really cover the question. On 30 real questions the notes should answer, the right term is in the top 5 for 19. [How it works](docs/ARCHITECTURE.md) has the design, the test and what comes next.
 
 ## About the "On the exam" tips
 
@@ -70,4 +71,4 @@ Lesson dates in the tracker have no year, so the script takes the year from the 
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE), except the questions in `measure/questions.json`. Those are from Security Stack Exchange under CC BY-SA, with a link and author for each.
