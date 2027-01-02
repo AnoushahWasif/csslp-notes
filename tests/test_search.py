@@ -31,6 +31,22 @@ def test_titles_are_searchable() -> None:
     assert keys("waf") == ["1.1.3"]
 
 
+def test_word_forms_match() -> None:
+    notes = [
+        piece("1.1.1", "Crypto", "Encrypting disks."),
+        piece("1.1.2", "Other", "Disk."),
+    ]
+    assert keys("is it encrypted?", notes) == ["1.1.1"]
+
+
+def test_filler_words_do_not_count() -> None:
+    notes = [
+        piece("1.1.1", "Consent", "what is the use of the data and why do we use it"),
+        piece("1.1.2", "Honeypot", "A trap."),
+    ]
+    assert keys("what is the use of a honeypot", notes) == ["1.1.2"]
+
+
 def test_a_term_with_many_matching_pieces_takes_one_place() -> None:
     crowd = [piece("9.9.9", "Firewall", f"firewall firewall {n}", n) for n in range(80)]
     other = piece(
@@ -44,7 +60,9 @@ def test_shows_no_more_than_asked_for() -> None:
     assert len(keys("key", notes, top=3)) == 3
 
 
-@pytest.mark.parametrize("question", ["zebra", "???", "🙂", "x" * MAX_QUESTION])
+@pytest.mark.parametrize(
+    "question", ["zebra", "what is it", "???", "🙂", "x" * MAX_QUESTION]
+)
 def test_nothing_matches(question: str) -> None:
     assert keys(question) == []
 
