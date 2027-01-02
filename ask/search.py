@@ -1,8 +1,11 @@
 """Word search (BM25) over the notes, using Haystack."""
 
 import os
+import re
 from collections.abc import Sequence
 from dataclasses import dataclass
+
+import snowballstemmer
 
 from ask.notes import Piece
 
@@ -14,12 +17,25 @@ from haystack.components.retrievers.in_memory import InMemoryBM25Retriever  # no
 from haystack.document_stores.in_memory import InMemoryDocumentStore  # noqa: E402
 
 MAX_QUESTION = 500
+FILLER = frozenset(
+    "a an and any are as at be been being but by can could did do does doing for from had has have "
+    "how i if in into is it its just may me might my no not of on one or our should so some such "
+    "than that the their them then there these they this those to too use used using vs was we were "
+    "what when where which while who why will with would you your".split()
+)
+STEMMER = snowballstemmer.stemmer("english")
 
 
 @dataclass(frozen=True)
 class Result:
     piece: Piece
     score: float
+
+
+def key_words(text: str) -> str:
+    """Only the words worth matching, cut to their stem: "using encrypted disks" is "encrypt disk"."""
+    words = [w for w in re.findall(r"\w+", text.lower()) if w not in FILLER]
+    return " ".join(STEMMER.stemWords(words))
 
 
 class Search:
@@ -29,7 +45,7 @@ class Search:
         store.write_documents(
             [
                 Document(
-                    content=f"{piece.title}\n{piece.heading}\n{piece.text}",
+                    content=key_words(f"{piece.title} {piece.heading} {piece.text}"),
                     meta={"piece": number},
                 )
                 for number, piece in enumerate(pieces)
@@ -44,8 +60,11 @@ class Search:
             raise ValueError("the question is empty")
         if len(question) > MAX_QUESTION:
             raise ValueError(f"the question is longer than {MAX_QUESTION} characters")
+        words = key_words(question)
+        if not words:
+            return []
         # One term can have many matching pieces, so a limit here could return too few terms.
-        found = self.retriever.run(query=question, top_k=max(len(self.pieces), 1))
+        found = self.retriever.run(query=words, top_k=max(len(self.pieces), 1))
         best: dict[str, Result] = {}
         for document in found["documents"]:
             piece = self.pieces[document.meta["piece"]]
