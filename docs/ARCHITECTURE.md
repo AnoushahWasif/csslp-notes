@@ -9,14 +9,22 @@ It's a study tool for one person: a command line, no database, no login, no web 
 ```mermaid
 flowchart LR
   N[domains, glossary] --> L[notes.py: split into pieces]
+  L --> V[meaning.py: small local model]
+  V <--> F[(Saved vectors)]
   L --> S[(Haystack in-memory store)]
-  Q[Question] --> B[search.py: word search]
+  V --> S
+  Q[Question] --> B[Word search]
+  Q --> M[Search by meaning]
   S --> B
-  B --> T[One result per term]
-  T --> C[cli.py: top 5 with file and line]
+  S --> M
+  B --> J[search.py: one result per term, merged by place]
+  M --> J
+  J --> C[cli.py: top 5 with file and line]
 ```
 
-Everything is read and indexed again on each run, so results always match the notes. That takes about half a second. The whole command takes about 2 seconds, most of it Python loading Haystack.
+The notes are read again on each run, so results always match them. Turning all of them into vectors takes several minutes, so those are saved and only new or changed notes are worked out again. A question takes 4 to 6 seconds on my laptop, most of it loading the model and Haystack.
+
+If the model is missing or fails, `ask` says so and searches by words only.
 
 ## Reading the notes
 
@@ -36,20 +44,25 @@ Word search on the 40 questions used for tuning:
 |---|---:|---:|---:|
 | Plain word search | 13 of 30 | 19 of 30 | 0 of 10 |
 | Filler words skipped, word forms matched | 12 of 30 | 21 of 30 | 0 of 10 |
+| Meaning only | 14 of 30 | 27 of 30 | 0 of 10 |
+| **Words and meaning (now)** | **17 of 30** | **28 of 30** | **0 of 10** |
 
 The other 20 are set aside for the final numbers and haven't been scored. With sets this small, one question moves a score by 3 points or more, so only a clear gain counts.
 
-What it still misses is a question that uses other words than the notes do, such as "pickle file" for deserialization.
+The two misses are "Safely load a pickle file?" (the notes say deserialization and never mention pickle) and "Security risks of fetching user-supplied URLs" (SSRF).
 
-To run it: `uv run python measure/score.py`
+Meaning does most of the work. Words add one question here, which could be chance. I kept them because they need no model and match exact names like "SP 800-88".
+
+To run it: `uv run python measure/score.py`, or with `--words` to leave meaning out. CI runs it too.
 
 ## Decisions
 
 | Decision | Why | Cost |
 |---|---|---|
 | Haystack | I want to learn it on something I use | More to install than a hand-written search |
-| Word search first | Needs no model and gives a score to beat | "How do I wipe a disk" doesn't find data destruction |
-| No saved index | Nothing to go stale, and no index file to tamper with | About half a second per run |
+| Words and meaning together | Best score, and words still work without the model | A 133 MB download and a few minutes of setup |
+| bge-small-en-v1.5 | Small enough for a laptop with no graphics card, MIT licence | Bigger models may do better; not tried |
+| Lists merged by place, not score | The two kinds of score can't be compared | A very strong match on one side counts no more than a normal one |
 | File and line, not a web link | Opens the exact spot in the editor | Only useful with the repo on the laptop |
 
 ## Threat model (STRIDE)
@@ -58,12 +71,14 @@ To run it: `uv run python measure/score.py`
 |---|---|---|
 | Spoofing | Not relevant with one local user | None |
 | Tampering | A changed note gives a wrong answer | Every result shows its file and line, and git has the history |
+| Tampering | The model file is swapped | Fixed version, and its checksum is checked on every run |
 | Repudiation | Not relevant with one user | None |
-| Information disclosure | Questions or notes sent to an outside service | Usage reporting is turned off in code; a test runs a search with network calls blocked |
+| Information disclosure | Questions or notes sent to an outside service | Usage reporting is turned off in code; the model runs on the laptop; tests run both searches with network calls blocked |
 | Denial of service | A huge question | 500 character limit |
+| Elevation of privilege | Opening a tampered vector file runs code | Loaded without pickle; a damaged file is thrown away and made again |
 | Elevation of privilege | A bad package runs code on my laptop | Locked versions, a week's wait on new releases, and an audit in CI |
 
 ## Still to come
 
-1. Search by meaning, kept only if it beats the word search score above.
-2. Short answers from a model running on the laptop, with sources checked, and "not in your notes" when there's no good match.
+1. Short answers from a model running on the laptop, with sources checked, and "not in your notes" when there's no good match.
+2. The final score, on the 20 questions set aside.
