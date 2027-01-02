@@ -57,7 +57,7 @@ uv run python -m ask.meaning    # once: downloads a 133 MB model and prepares th
    domains/02-secure-software-lifecycle-management.md:3695
 ```
 
-It searches by words and by meaning, so "how do I wipe a disk" finds data remanence. Without the setup step it searches by words only. It shows the closest match even when the notes don't really cover the question. On 30 real questions the notes should answer, the right term is in the top 5 for 28. [How it works](docs/ARCHITECTURE.md) has the design, the test and what comes next.
+It searches by words and by meaning, so "how do I wipe a disk" finds data remanence. Without the setup step it searches by words only. If the notes don't seem to cover the question it says "Probably not in your notes" and lists the closest terms anyway. On 30 real questions the notes should answer, the right term is in the top 5 for 28. It spotted 8 of 10 they don't cover, and wrongly gave up on 1 of the 30. [How it works](docs/ARCHITECTURE.md) has the design, the test and what comes next.
 
 ## About the "On the exam" tips
 

@@ -63,15 +63,58 @@ DISKS = ("wipe", "purge")
 
 
 def test_finds_a_note_that_shares_no_words(tmp_path: Path) -> None:
-    assert Search(NOTES).find("wipe media?")[0].piece.key == "2.6.7"
-    assert Search(NOTES).find("wipe") == []
+    assert Search(NOTES).find("wipe media?").results[0].piece.key == "2.6.7"
+    assert Search(NOTES).find("wipe").results == []
     search = Search(NOTES, Meaning(FakeModel(DISKS), tmp_path / "v.npz"))
-    assert search.find("wipe")[0].piece.key == "2.6.7"
+    assert search.find("wipe").results[0].piece.key == "2.6.7"
 
 
 def test_a_note_found_both_ways_comes_first(tmp_path: Path) -> None:
     search = Search(NOTES, Meaning(FakeModel(DISKS), tmp_path / "v.npz"))
-    assert search.find("wipe media near a chip")[0].piece.key == "2.6.7"
+    assert search.find("wipe media near a chip").results[0].piece.key == "2.6.7"
+
+
+class Angled:
+    """Puts every question at the same similarity to the first note, and far from the others."""
+
+    def __init__(self, similarity: float) -> None:
+        self.similarity = similarity
+
+    def encode(self, texts: Sequence[str]) -> Vectors:
+        vectors = np.zeros((len(texts), SIZE), dtype=np.float32)
+        for row, text in zip(vectors, texts, strict=True):
+            if text.startswith(QUESTION_PREFIX):
+                row[0] = self.similarity
+                row[1] = (1 - self.similarity**2) ** 0.5
+            else:
+                row[0 if "Purge" in text else 2] = 1
+        return vectors
+
+
+@pytest.mark.parametrize(
+    ("similarity", "question", "covered"),
+    [
+        (0.75, "zebra", True),  # close enough with no words in common
+        (0.68, "zebra", False),
+        (0.68, "purge media", True),  # the shared words tip it
+        (0.68, "purge zebra", False),  # the word the notes lack is the rarer one
+        (0.50, "purge media", False),  # shared words aren't enough alone
+    ],
+)
+def test_says_when_the_notes_do_not_cover_it(
+    tmp_path: Path, similarity: float, question: str, covered: bool
+) -> None:
+    search = Search(NOTES, Meaning(Angled(similarity), tmp_path / "v.npz"))
+    found = search.find(question)
+    assert found.covered is covered
+    assert found.results, "the closest terms are shown either way"
+
+
+def test_only_words_in_the_closest_notes_count(tmp_path: Path) -> None:
+    far = [Piece(f"1.1.{n}", "Other", "", "", "Filler.", "a.md", n) for n in range(20)]
+    notes = [*NOTES[:1], *far, Piece("9.9.9", "Zoo", "", "", "zebra", "a.md", 99)]
+    search = Search(notes, Meaning(Angled(0.68), tmp_path / "v.npz"))
+    assert not search.find("zebra").covered
 
 
 def test_only_new_and_changed_notes_are_worked_out_again(tmp_path: Path) -> None:
@@ -155,7 +198,9 @@ def test_a_damaged_file_is_made_again(tmp_path: Path, kind: str) -> None:
 
 
 def test_no_notes(tmp_path: Path) -> None:
-    assert Search([], Meaning(FakeModel(), tmp_path / "v.npz")).find("waf") == []
+    assert (
+        Search([], Meaning(FakeModel(), tmp_path / "v.npz")).find("waf").results == []
+    )
 
 
 @pytest.fixture
@@ -217,7 +262,7 @@ def test_a_changed_model_file_is_refused(tmp_path: Path) -> None:
 def test_the_real_model(tmp_path: Path) -> None:
     model = Model(REAL)
     search = Search(NOTES, Meaning(model, tmp_path / "v.npz"))
-    assert search.find("how do I erase a hard drive?")[0].piece.key == "2.6.7"
+    assert search.find("how do I erase a hard drive?").results[0].piece.key == "2.6.7"
     assert model.encode(["word " * 5000]).shape == (1, SIZE)
 
     def fail(*args: object) -> None:
@@ -240,7 +285,7 @@ from ask.meaning import ROOT, Meaning, Model
 from ask.notes import Piece
 from ask.search import Search
 meaning = Meaning(Model(ROOT / "models"), Path(sys.argv[1]))
-assert Search([Piece("1", "WAF", "", "", "web", "a.md", 1)], meaning).find("firewall")
+assert Search([Piece("1", "WAF", "", "", "web", "a.md", 1)], meaning).find("firewall").results
 """
     done = subprocess.run(
         [sys.executable, "-c", code, str(tmp_path / "v.npz")],

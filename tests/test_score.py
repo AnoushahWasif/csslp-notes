@@ -37,6 +37,7 @@ def test_counts_each_kind_of_result() -> None:
     )
     assert (result.covered, result.first, result.in_top) == (4, 1, 2)
     assert (result.not_covered, result.admitted) == (2, 1)
+    assert result.gave_up == ["zebra"]
     assert result.misses == [
         ("traffic", ["1.1.1"], ["1.1.2"]),
         ("zebra", ["1.1.1"], []),
