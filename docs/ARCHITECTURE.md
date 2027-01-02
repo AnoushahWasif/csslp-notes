@@ -32,15 +32,14 @@ The test is 60 real questions from [Security Stack Exchange](https://security.st
 
 Word search on the 40 questions used for tuning:
 
-| Measure | Result |
-|---|---:|
-| Right term first | 13 of 30 |
-| Right term in the top 5 | 19 of 30 |
-| Says "not in the notes" when they don't cover it | 0 of 10 |
+| Search | Right term first | In the top 5 | Says "not in the notes" when they don't cover it |
+|---|---:|---:|---:|
+| Plain word search | 13 of 30 | 19 of 30 | 0 of 10 |
+| Filler words skipped, word forms matched | 12 of 30 | 21 of 30 | 0 of 10 |
 
 The other 20 are set aside for the final numbers and haven't been scored. With sets this small, one question moves a score by 3 points or more, so only a clear gain counts.
 
-Two kinds of miss stand out. Everyday words get in the way ("What is the purpose of a fuzzer?" finds "Purpose limitation and consent"), and word forms don't match ("fuzzer" isn't "fuzzing").
+What it still misses is a question that uses other words than the notes do, such as "pickle file" for deserialization.
 
 To run it: `uv run python measure/score.py`
 

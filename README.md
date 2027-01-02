@@ -53,7 +53,7 @@ Inside a domain file, a term marked "(review)" is one I rated shaky. Where a ter
    glossary.md:487
 ```
 
-It matches words, not meaning: "SP 800-88" works, "how do I wipe a disk" doesn't. It also shows the closest match even when the notes don't really cover the question. On 30 real questions the notes should answer, the right term is in the top 5 for 19. [How it works](docs/ARCHITECTURE.md) has the design, the test and what comes next.
+It matches words, not meaning: "SP 800-88" works, "how do I wipe a disk" doesn't. It also shows the closest match even when the notes don't really cover the question. On 30 real questions the notes should answer, the right term is in the top 5 for 21. [How it works](docs/ARCHITECTURE.md) has the design, the test and what comes next.
 
 ## About the "On the exam" tips
 
