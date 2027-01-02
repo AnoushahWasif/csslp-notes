@@ -44,14 +44,21 @@ def main(args: list[str] | None = None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
 
-    from ask.search import Search  # takes about 2 seconds, so --help skips it
+    # These take about 2 seconds, so --help skips them.
+    from ask.meaning import MeaningError, load_meaning, report
+    from ask.search import Search
 
+    question = " ".join(options.question)
     try:
-        results = Search(load(options.notes)).find(
-            " ".join(options.question), options.top
-        )
+        pieces = load(options.notes)
+        try:
+            results = Search(pieces, load_meaning(), report).find(question, options.top)
+        except MeaningError as error:
+            report(f"{error}. Searching by words only.")
+            report("To set up search by meaning: uv run python -m ask.meaning")
+            results = Search(pieces).find(question, options.top)
     except (NotesError, ValueError) as error:
-        print(f"ask: {error}", file=sys.stderr)
+        report(str(error))
         return 2
     if not results:
         print("No matching notes.")

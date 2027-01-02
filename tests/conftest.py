@@ -14,6 +14,14 @@ GLOSSARY = """# Glossary
 """
 
 
+@pytest.fixture(autouse=True)
+def no_model(
+    tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Tests that want the real model ask for it, so the rest give the same result everywhere."""
+    monkeypatch.setenv("MODEL_DIR", str(tmp_path_factory.mktemp("models")))
+
+
 @pytest.fixture
 def write_notes(tmp_path: Path) -> Callable[..., Path]:
     def write(*domains: str, glossary: str = GLOSSARY) -> Path:
