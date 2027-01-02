@@ -49,7 +49,7 @@ Word search on the 40 questions used for tuning:
 
 The other 20 are set aside for the final numbers and haven't been scored. With sets this small, one question moves a score by 3 points or more, so only a clear gain counts.
 
-The two misses are "Safely load a pickle file?" (the notes say deserialization and never mention pickle) and "Security risks of fetching user-supplied URLs" (SSRF).
+The two misses are "Safely load a pickle file?" (the notes mention pickle under AI model files, not under deserialization) and "Security risks of fetching user-supplied URLs" (SSRF).
 
 Meaning does most of the work. Words add one question here, which could be chance. I kept them because they need no model and match exact names like "SP 800-88".
 
