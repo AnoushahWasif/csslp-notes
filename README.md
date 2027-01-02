@@ -38,22 +38,26 @@ Inside a domain file, a term marked "(review)" is one I rated shaky. Where a ter
 
 ## Searching the notes
 
-`ask` searches the notes from the terminal and shows where each match is. It needs [uv](https://docs.astral.sh/uv/), and runs offline once installed.
+`ask` searches the notes from the terminal and shows where each match is. It needs [uv](https://docs.astral.sh/uv/), and runs offline once set up.
+
+```
+uv run python -m ask.meaning    # once: downloads a 133 MB model and prepares the notes, a few minutes
+```
 
 ```
 > uv run ask "SLE vs ALE?" --top 2
-1. SLE, ARO, ALE (marked shaky)
-   2.8 Integrated risk management
-   SLE, ARO, ALE - AV = Asset Value ($). EF = Exposure Factor = % of value lost in ONE incident (decimal). ARO = Annualized Rate of Occurrence = times per year (twice/yr = 2; once every 4 yrs = 0.25). - SLE (Single Loss Expectancy) = AV x EF...
-   domains/02-secure-software-lifecycle-management.md:3703
-
-2. SLE / ALE
+1. SLE / ALE
    Glossary, 2.8 Integrated risk management
    SLE / ALE (Risk math): SLE = AV x EF; ALE = SLE x ARO (once in 4 yrs = 0.25).
    glossary.md:487
+
+2. SLE, ARO, ALE (marked shaky)
+   2.8 Integrated risk management
+   SLE = asset value x exposure factor. ALE = SLE x ARO (annual rate of occurrence). On the exam: Example: asset $100k, EF 40% → SLE $40k; ARO 0.5 → ALE $20k. A control is worth it if its yearly cost is less than the ALE it removes.
+   domains/02-secure-software-lifecycle-management.md:3695
 ```
 
-It matches words, not meaning: "SP 800-88" works, "how do I wipe a disk" doesn't. It also shows the closest match even when the notes don't really cover the question. On 30 real questions the notes should answer, the right term is in the top 5 for 21. [How it works](docs/ARCHITECTURE.md) has the design, the test and what comes next.
+It searches by words and by meaning, so "how do I wipe a disk" finds data remanence. Without the setup step it searches by words only. It shows the closest match even when the notes don't really cover the question. On 30 real questions the notes should answer, the right term is in the top 5 for 28. [How it works](docs/ARCHITECTURE.md) has the design, the test and what comes next.
 
 ## About the "On the exam" tips
 

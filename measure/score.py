@@ -10,6 +10,7 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
+from ask.meaning import load_meaning, report
 from ask.notes import load
 from ask.search import Search
 
@@ -66,11 +67,15 @@ def main() -> None:
     parser.add_argument(
         "--final", action="store_true", help="score the set-aside third"
     )
-    final = parser.parse_args().final
+    parser.add_argument(
+        "--words", action="store_true", help="leave out search by meaning"
+    )
+    options = parser.parse_args()
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    questions = [q for q in read_questions() if q.final == final]
-    result = score(Search(load(ROOT)), questions)
+    questions = [q for q in read_questions() if q.final == options.final]
+    meaning = None if options.words else load_meaning()
+    result = score(Search(load(ROOT), meaning, report), questions)
     print(f"Right term first:        {result.first} of {result.covered}")
     print(f"Right term in the top {TOP}: {result.in_top} of {result.covered}")
     print(f'Said "not in the notes": {result.admitted} of {result.not_covered}')

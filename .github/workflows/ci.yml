@@ -15,7 +15,7 @@ concurrency:
 jobs:
   test:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -27,7 +27,16 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run mypy ask tests measure
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: models
+          key: models-${{ hashFiles('ask/*.py', 'domains/*.md', 'glossary.md') }}
+          restore-keys: models-
+      - name: Download the model and prepare the notes
+        run: uv run python -m ask.meaning
       - run: uv run pytest
+      - name: Score the search
+        run: uv run python measure/score.py | tee -a "$GITHUB_STEP_SUMMARY"
       - run: uv export --frozen --quiet --no-dev --no-emit-project --output-file requirements.txt
       - run: uv run pip-audit --requirement requirements.txt --no-deps --disable-pip
 

@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 from ask.cli import SNIPPET, main, snippet
+from ask.meaning import MeaningError
 
 Write = Callable[..., Path]
 
@@ -40,6 +41,30 @@ def test_says_when_a_result_is_from_the_glossary(
     assert "glossary.md:7" in out
 
 
+def test_without_the_model_it_searches_words_and_says_so(
+    write_notes: Write, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert main(["errors", "--notes", str(write_notes(NOTE))]) == 0
+    printed = capsys.readouterr()
+    assert printed.out.startswith("1. Fail secure")
+    assert "the model isn't downloaded. Searching by words only." in printed.err
+    assert "uv run python -m ask.meaning" in printed.err
+
+
+def test_when_the_model_fails_it_searches_words(
+    write_notes: Write,
+    capsys: pytest.CaptureFixture[str],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    class Failing:
+        def notes(self, *args: object) -> None:
+            raise MeaningError("the model failed")
+
+    monkeypatch.setattr("ask.meaning.load_meaning", Failing)
+    assert main(["errors", "--notes", str(write_notes(NOTE))]) == 0
+    assert "the model failed. Searching by words only." in capsys.readouterr().err
+
+
 def test_nothing_found(write_notes: Write, capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["zebra", "--notes", str(write_notes(NOTE))]) == 1
     assert capsys.readouterr().out == "No matching notes.\n"
@@ -56,7 +81,7 @@ def test_an_empty_question(
     write_notes: Write, capsys: pytest.CaptureFixture[str]
 ) -> None:
     assert main([" ", "--notes", str(write_notes(NOTE))]) == 2
-    assert capsys.readouterr().err == "ask: the question is empty\n"
+    assert capsys.readouterr().err.endswith("ask: the question is empty\n")
 
 
 @pytest.mark.parametrize("top", ["0", "51", "-1", "two", "²"])

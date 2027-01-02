@@ -1,22 +1,28 @@
-"""Word search (BM25) over the notes, using Haystack."""
+"""Searches the notes by words (BM25) and by meaning, using Haystack."""
 
 import os
 import re
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 
 import snowballstemmer
 
+from ask.meaning import Meaning
 from ask.notes import Piece
 
 # Haystack reads this while it's being imported. Nothing about my notes should leave the laptop.
 os.environ["HAYSTACK_TELEMETRY_ENABLED"] = "False"
 
 from haystack import Document  # noqa: E402
-from haystack.components.retrievers.in_memory import InMemoryBM25Retriever  # noqa: E402
+from haystack.components.joiners import DocumentJoiner  # noqa: E402
+from haystack.components.retrievers.in_memory import (  # noqa: E402
+    InMemoryBM25Retriever,
+    InMemoryEmbeddingRetriever,
+)
 from haystack.document_stores.in_memory import InMemoryDocumentStore  # noqa: E402
 
 MAX_QUESTION = 500
+MERGE = 50  # terms taken from each search
 FILLER = frozenset(
     "a an and any are as at be been being but by can could did do does doing for from had has have "
     "how i if in into is it its just may me might my no not of on one or our should so some such "
@@ -39,19 +45,30 @@ def key_words(text: str) -> str:
 
 
 class Search:
-    def __init__(self, pieces: Sequence[Piece]) -> None:
+    def __init__(
+        self,
+        pieces: Sequence[Piece],
+        meaning: Meaning | None = None,
+        progress: Callable[[str], None] = lambda message: None,
+    ) -> None:
         self.pieces = pieces
-        store = InMemoryDocumentStore()
+        self.meaning = meaning
+        texts = [f"{piece.title}\n{piece.heading}\n{piece.text}" for piece in pieces]
+        vectors = (
+            meaning.notes(texts, progress).tolist() if meaning else [None] * len(texts)
+        )
+        store = InMemoryDocumentStore(return_embedding=False)
         store.write_documents(
             [
-                Document(
-                    content=key_words(f"{piece.title} {piece.heading} {piece.text}"),
-                    meta={"piece": number},
+                Document(id=str(number), content=key_words(text), embedding=vector)
+                for number, (text, vector) in enumerate(
+                    zip(texts, vectors, strict=True)
                 )
-                for number, piece in enumerate(pieces)
             ]
         )
-        self.retriever = InMemoryBM25Retriever(store)
+        self.by_words = InMemoryBM25Retriever(store)
+        self.by_meaning = InMemoryEmbeddingRetriever(store)
+        self.joiner = DocumentJoiner(join_mode="reciprocal_rank_fusion")
 
     def find(self, question: str, top: int = 5) -> list[Result]:
         """The best matching terms, each shown by its best piece."""
@@ -61,12 +78,27 @@ class Search:
         if len(question) > MAX_QUESTION:
             raise ValueError(f"the question is longer than {MAX_QUESTION} characters")
         words = key_words(question)
-        if not words:
+        if not words or not self.pieces:
             return []
         # One term can have many matching pieces, so a limit here could return too few terms.
-        found = self.retriever.run(query=words, top_k=max(len(self.pieces), 1))
-        best: dict[str, Result] = {}
-        for document in found["documents"]:
-            piece = self.pieces[document.meta["piece"]]
-            best.setdefault(piece.key, Result(piece, document.score or 0.0))
-        return list(best.values())[:top]
+        limit = len(self.pieces)
+        found = [
+            self.best_by_term(self.by_words.run(query=words, top_k=limit)["documents"])
+        ]
+        if self.meaning:
+            vector = self.meaning.question(question)
+            near = self.by_meaning.run(query_embedding=vector, top_k=limit)["documents"]
+            found.append(self.best_by_term(near))
+        # The two kinds of score can't be compared, so the lists are merged by place.
+        ranked = self.joiner.run(
+            [[Document(id=key) for key in list(terms)[:MERGE]] for terms in found]
+        )["documents"]
+        shown = {key: piece for terms in found for key, piece in terms.items()}
+        return [Result(shown[term.id], term.score or 0.0) for term in ranked[:top]]
+
+    def best_by_term(self, documents: Sequence[Document]) -> dict[str, Piece]:
+        best: dict[str, Piece] = {}
+        for document in documents:
+            piece = self.pieces[int(document.id)]
+            best.setdefault(piece.key, piece)
+        return best
