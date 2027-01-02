@@ -52,18 +52,20 @@ def main(args: list[str] | None = None) -> int:
     try:
         pieces = load(options.notes)
         try:
-            results = Search(pieces, load_meaning(), report).find(question, options.top)
+            found = Search(pieces, load_meaning(), report).find(question, options.top)
         except MeaningError as error:
             report(f"{error}. Searching by words only.")
             report("To set up search by meaning: uv run python -m ask.meaning")
-            results = Search(pieces).find(question, options.top)
+            found = Search(pieces).find(question, options.top)
     except (NotesError, ValueError) as error:
         report(str(error))
         return 2
-    if not results:
-        print("No matching notes.")
+    if not found.results:
+        print("Not in your notes.")
         return 1
-    for number, result in enumerate(results, 1):
+    if not found.covered:
+        print("Probably not in your notes. The closest terms:\n")
+    for number, result in enumerate(found.results, 1):
         piece = result.piece
         shaky = " (marked shaky)" if piece.shaky else ""
         where = "Glossary, " if piece.path == "glossary.md" else ""
@@ -71,7 +73,7 @@ def main(args: list[str] | None = None) -> int:
         print(f"   {where}{piece.section}")
         print(f"   {snippet(piece.text)}")
         print(f"   {piece.path}:{piece.line}\n")
-    return 0
+    return 0 if found.covered else 1
 
 
 if __name__ == "__main__":

@@ -37,6 +37,7 @@ class Score:
     in_top: int
     not_covered: int
     admitted: int
+    gave_up: list[str]  # covered questions it said were not in the notes
     misses: list[tuple[str, list[str], list[str]]]
 
 
@@ -46,20 +47,23 @@ def read_questions(file: Path = ROOT / "measure" / "questions.json") -> list[Que
 
 def score(search: Search, questions: list[Question]) -> Score:
     covered = first = in_top = not_covered = admitted = 0
-    misses = []
+    gave_up, misses = [], []
     for item in questions:
-        found = [r.piece.key for r in search.find(item.question, TOP)]
+        answer = search.find(item.question, TOP)
+        found = [result.piece.key for result in answer.results]
         if not item.terms:
             not_covered += 1
-            admitted += not found
+            admitted += not answer.covered
             continue
         covered += 1
+        if not answer.covered:
+            gave_up.append(item.question)
         first += bool(found) and found[0] in item.terms
         if set(found) & set(item.terms):
             in_top += 1
         else:
             misses.append((item.question, item.terms, found))
-    return Score(covered, first, in_top, not_covered, admitted, misses)
+    return Score(covered, first, in_top, not_covered, admitted, gave_up, misses)
 
 
 def main() -> None:
@@ -79,6 +83,9 @@ def main() -> None:
     print(f"Right term first:        {result.first} of {result.covered}")
     print(f"Right term in the top {TOP}: {result.in_top} of {result.covered}")
     print(f'Said "not in the notes": {result.admitted} of {result.not_covered}')
+    print(f"Said it wrongly:         {len(result.gave_up)} of {result.covered}")
+    for question in result.gave_up:
+        print(f"- {question}")
     print("\nMissed:")
     for question, terms, found in result.misses:
         print(f"- {question}\n  wanted {', '.join(terms)}; got {', '.join(found)}")

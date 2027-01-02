@@ -19,7 +19,7 @@ NOTES = [
 
 
 def keys(question: str, notes: list[Piece] = NOTES, top: int = 5) -> list[str]:
-    return [result.piece.key for result in Search(notes).find(question, top)]
+    return [result.piece.key for result in Search(notes).find(question, top).results]
 
 
 def test_the_best_term_comes_first() -> None:
@@ -65,6 +65,12 @@ def test_shows_no_more_than_asked_for() -> None:
 )
 def test_nothing_matches(question: str) -> None:
     assert keys(question) == []
+
+
+def test_word_search_alone_says_not_covered_only_when_nothing_matches() -> None:
+    assert Search(NOTES).find("waf").covered
+    assert not Search(NOTES).find("zebra").covered
+    assert not Search(NOTES).find("what is it").covered
 
 
 def test_no_notes() -> None:

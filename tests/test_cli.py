@@ -8,6 +8,7 @@ import pytest
 
 from ask.cli import SNIPPET, main, snippet
 from ask.meaning import MeaningError
+from ask.search import Found, Result, Search
 
 Write = Callable[..., Path]
 
@@ -67,7 +68,22 @@ def test_when_the_model_fails_it_searches_words(
 
 def test_nothing_found(write_notes: Write, capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["zebra", "--notes", str(write_notes(NOTE))]) == 1
-    assert capsys.readouterr().out == "No matching notes.\n"
+    assert capsys.readouterr().out == "Not in your notes.\n"
+
+
+def test_a_weak_match_is_shown_with_a_warning(
+    write_notes: Write,
+    capsys: pytest.CaptureFixture[str],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def weak(self: Search, question: str, top: int) -> Found:
+        return Found([Result(self.pieces[0], 0.1)], covered=False)
+
+    monkeypatch.setattr(Search, "find", weak)
+    assert main(["telegram", "--notes", str(write_notes(NOTE))]) == 1
+    out = capsys.readouterr().out
+    assert out.startswith("Probably not in your notes. The closest terms:\n\n1. ")
+    assert "domains/01-domain.md:3" in out
 
 
 def test_errors_are_one_line(
